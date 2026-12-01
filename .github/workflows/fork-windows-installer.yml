@@ -9,6 +9,9 @@ on:
     branches: [ develop ]
     tags-ignore:
       - '*'
+    paths-ignore:
+      - 'README.md'
+      - 'tasks/**'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

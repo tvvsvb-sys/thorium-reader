@@ -1,4 +1,25 @@
-# Thorium Reader
+# Thorium Reader — with "Bold word starts" (bionic-style reading)
+
+> **This is a fork of [edrlab/thorium-reader](https://github.com/edrlab/thorium-reader) that adds one feature: bionic-style reading.**
+>
+> **Bold word starts** shows the first part of every word in bold, to help your eyes move through the text. Many readers with ADHD or dyslexia find this makes reading easier.
+>
+> **Exa**mple: **Rea**ding **th**is **sent**ence **wi**th **bo**ld **wo**rd **sta**rts.
+
+## What this fork adds
+
+- **New reader setting:** Reader settings (**Aa**) → **Advanced** → **Bold word starts**. It is off by default, and it is remembered between sessions.
+- **Your book is not modified.** The bold is drawn on top of the text with the browser's CSS Custom Highlight API. Saved reading positions, bookmarks, annotations, search and read-aloud keep working. Page layout does not change.
+- **Works with every theme** (light, sepia, night, high contrast) and with links and italics. Code blocks, maths and languages written without spaces (Chinese, Japanese, Thai…) are left as they are.
+- **Windows installer built automatically.** Every push to `develop` builds an unsigned Windows installer, checks that Thorium starts, and uploads the installer under [Actions](https://github.com/tvvsvb-sys/thorium-reader/actions/workflows/fork-windows-installer.yml) → latest run → **Artifacts**. Because it is not signed with EDRLab's certificate, Windows may warn you: click **More info → Run anyway**.
+
+Code changes: [`bold-fixation.ts`](https://github.com/tvvsvb-sys/thorium-reader/blob/develop/src/r2-xxx-js/r2-navigator-js/electron/renderer/webview/bold-fixation.ts) (the feature itself), plus the setting and checkbox wired through Thorium's normal reader-settings code. See the [commit history](https://github.com/tvvsvb-sys/thorium-reader/commits/develop) for the full diff.
+
+"Bionic Reading" is a trademark of Bionic Reading AG. This fork is not affiliated with Bionic Reading AG or EDRLab. Everything below is the original Thorium Reader README.
+
+---
+
+## About Thorium Reader
 
 Thorium Reader is an easy to use EPUB reading application for Windows 10/10S, MacOS and Linux. After importing e-books from a directory or OPDS feed, you'll be able to read on any screen size, customize layout settings, navigate via the table of contents or page list, set bookmarks ... A great care is taken to ensure the accessibility of the application for visual impaired people using NVDA, JAWS or Narrator.
 
