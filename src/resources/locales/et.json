@@ -1002,6 +1002,7 @@
             "title": "Prinditavate lehtede valik"
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Vaikimisi",
                 "one": "1 veerg",

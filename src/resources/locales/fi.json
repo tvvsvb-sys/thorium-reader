@@ -1002,6 +1002,7 @@
             "title": "Tulostettavien sivujen valinta"
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Oletus",
                 "one": "1 sarake",

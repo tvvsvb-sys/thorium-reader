@@ -12,6 +12,7 @@ import {
 } from "../../common/readium-css-inject";
 import { EXTRA_COLUMN_PAD_ID, FOOTNOTE_FORCE_SHOW, POPUP_DIALOG_CLASS, ROOT_CLASS_NO_FOOTNOTES } from "../../common/styles";
 import { ReadiumElectronWebviewWindow } from "./state";
+import { applyBoldFixation } from "./bold-fixation";
 
 import {
     POPOUTIMAGE_CONTAINER_ID, R2_MO_CLASS_PAUSED, R2_MO_CLASS_PLAYING, TTS_CLASS_PAUSED, TTS_CLASS_PLAYING,
@@ -490,6 +491,8 @@ export const readiumCSS = (documant: Document, messageJson: IEventPayload_R2_EVE
     }
 
     readiumCSSSet(documant, messageJson, _isVerticalWritingMode, _isRTL);
+
+    applyBoldFixation(documant, messageJson?.setCSS?.boldFixation);
 
     if (messageJson && messageJson.setCSS && !messageJson.setCSS.noFootnotes) {
         checkHiddenFootNotes(documant);

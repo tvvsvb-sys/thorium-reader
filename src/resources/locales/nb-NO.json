@@ -1002,6 +1002,7 @@
             "title": "Velg sider som skal skrives ut"
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Standard",
                 "one": "1 kolonne",

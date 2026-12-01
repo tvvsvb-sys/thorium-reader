@@ -1002,6 +1002,7 @@
             "title": "Velja síður til prentunar"
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Sjálfgefið",
                 "one": "1 dálkur",

@@ -1002,6 +1002,7 @@
             "title": "Auswahl der druckbaren Seiten"
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Automatisch",
                 "one": "1 Spalte",

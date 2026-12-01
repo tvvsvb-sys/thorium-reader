@@ -1002,6 +1002,7 @@
             "title": "Valg af printbare sider"
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Standard",
                 "one": "1 kolonne",

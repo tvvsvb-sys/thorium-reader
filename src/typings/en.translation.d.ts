@@ -2331,6 +2331,7 @@ declare namespace typed_i18n {
     readonly "title": string
   },
   readonly "settings": {
+    readonly "boldFixation": string,
     readonly "column": {
       readonly "auto": string,
       readonly "one": string,
@@ -2749,6 +2750,7 @@ declare namespace typed_i18n {
   (_: "reader.print.printablePages", __?: {}): string;
   (_: "reader.print.title", __?: {}): string;
   (_: "reader.settings", __?: {}): {
+  readonly "boldFixation": string,
   readonly "column": {
     readonly "auto": string,
     readonly "one": string,
@@ -2820,6 +2822,7 @@ declare namespace typed_i18n {
   },
   readonly "wordSpacing": string
 };
+  (_: "reader.settings.boldFixation", __?: {}): string;
   (_: "reader.settings.column", __?: {}): {
   readonly "auto": string,
   readonly "one": string,

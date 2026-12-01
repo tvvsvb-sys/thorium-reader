@@ -1009,6 +1009,7 @@
             "title": ""
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Automàtic",
                 "one": "1 col.",

@@ -1002,6 +1002,7 @@
             "title": ""
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "ავტომატური",
                 "one": "1 სვეტი",

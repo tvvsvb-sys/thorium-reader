@@ -1002,6 +1002,7 @@
             "title": "Selection of printable pages"
         },
         "settings": {
+            "boldFixation": "Bold word starts",
             "column": {
                 "auto": "Default",
                 "one": "1 col",

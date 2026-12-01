@@ -52,6 +52,8 @@ export interface IReadiumCSS {
 
     noRuby: boolean | undefined;
 
+    boldFixation: boolean | undefined;
+
     mathJax: boolean | undefined;
 
     // enablePageBreakMarginIndicators: boolean | undefined;
@@ -133,6 +135,8 @@ export const readiumCSSDefaults = {
     noTemporaryNavTargetOutline: false,
 
     noRuby: false,
+
+    boldFixation: false,
 
     mathJax: false,
 

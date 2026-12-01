@@ -133,6 +133,7 @@ import {
     computeVerticalRTL, getScrollingElement, isRTL, isTwoPageSpread, isVerticalWritingMode,
     readiumCSS,
 } from "./readium-css";
+import { applyBoldFixation } from "./bold-fixation";
 import { clearCurrentSelection, convertRange, convertRangeInfo, getCurrentSelectionInfo, setSelectionChangeAction } from "./selection";
 import { ReadiumElectronWebviewWindow } from "./state";
 import { convertTextFragmentToRanges, parseTextFragmentDirective } from "./textFragment";
@@ -2337,6 +2338,8 @@ win.addEventListener("DOMContentLoaded", () => {
             debug(">>>>>> ReadiumCSS inject again");
             readiumCSS(win.document, readiumcssJson);
         }
+        // not covered by streamer-injected ReadiumCSS (needs the DOM), so always applied on load
+        applyBoldFixation(win.document, readiumcssJson.setCSS?.boldFixation);
     }
 
     if (!win.READIUM2.isFixedLayout) {

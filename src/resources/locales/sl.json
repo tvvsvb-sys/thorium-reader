@@ -1016,6 +1016,7 @@
             "title": "Izbor strani za tiskanje"
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Privzeto",
                 "one": "1 stolpec",

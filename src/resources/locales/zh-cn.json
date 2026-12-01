@@ -995,6 +995,7 @@
             "title": "可打印页面的选择"
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "自动",
                 "one": "1栏",

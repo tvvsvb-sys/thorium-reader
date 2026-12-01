@@ -1016,6 +1016,7 @@
             "title": "Выбор страниц для печати"
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Авто",
                 "one": "1 столбец",

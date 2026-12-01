@@ -1002,6 +1002,7 @@
             "title": "Selectie van printbare pagina's"
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Automatisch",
                 "one": "1 kol",

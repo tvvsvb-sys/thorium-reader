@@ -1002,6 +1002,7 @@
             "title": "Yazdırılabilir sayfaların seçimi"
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Varsayılan",
                 "one": "1 sütun",

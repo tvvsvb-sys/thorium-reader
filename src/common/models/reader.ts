@@ -92,6 +92,7 @@ export interface ReaderConfigBooleans {
     noFootnotes: boolean;
     noTemporaryNavTargetOutline: boolean;
     noRuby: boolean;
+    boldFixation: boolean;
     darken: boolean;
     ttsAndMediaOverlaysDisableContinuousPlay: boolean;
     mediaOverlaysEnableSkippability: boolean;

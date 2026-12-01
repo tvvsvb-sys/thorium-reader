@@ -1016,6 +1016,7 @@
             "title": ""
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Výchozí",
                 "one": "1 sloupec",

@@ -1009,6 +1009,7 @@
             "title": "Sélection des pages à imprimer"
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Défaut",
                 "one": "1 colonne",

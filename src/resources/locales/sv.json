@@ -1002,6 +1002,7 @@
             "title": "Välj sidor att skriva ut"
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Standard",
                 "one": "1 kolumn",

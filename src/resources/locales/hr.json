@@ -1009,6 +1009,7 @@
             "title": ""
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Automatski",
                 "one": "1 stupac",

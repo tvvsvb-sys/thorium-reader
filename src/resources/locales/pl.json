@@ -1016,6 +1016,7 @@
             "title": "Wybór stron do drukowania"
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Domyślnie",
                 "one": "1 kol",

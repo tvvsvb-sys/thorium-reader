@@ -28,9 +28,18 @@ export const ReadingDisplayCheckboxSettings = ({
     const [__] = useTranslator();
 
     const set = useSaveReaderConfigDebounced();
-    const { enableMathJax, enablePageBreakMarginIndicators, reduceMotion, noFootnotes, noTemporaryNavTargetOutline, noRuby } = useReaderConfigAll();
+    const { enableMathJax, enablePageBreakMarginIndicators, reduceMotion, noFootnotes, noTemporaryNavTargetOutline, noRuby, boldFixation } = useReaderConfigAll();
 
     const options = [
+        {
+            id: "boldFixationCheckBox",
+            name: "boldFixationCheckBox",
+            label: __("reader.settings.boldFixation"),
+            checked: boldFixation,
+            onChange: () => {
+                set({ boldFixation: !boldFixation });
+            },
+        },
         {
             id: "mathjax",
             name: "mathjax",

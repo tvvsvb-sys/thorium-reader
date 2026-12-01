@@ -1002,6 +1002,7 @@
             "title": ""
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Автоматично",
                 "one": "1 колона",

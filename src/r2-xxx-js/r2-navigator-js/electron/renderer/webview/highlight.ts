@@ -53,6 +53,7 @@ const { unify, subtract } = BooleanOperations;
 
 import { arrow, computePosition, flip, offset as offsetFloat, shift } from "@floating-ui/dom";
 import { isPopupDialogOpen } from "./popup-dialog";
+import { restoreBoldFixationHighlight } from "./bold-fixation";
 
 const IS_DEV = (process.env.NODE_ENV === "development" || process.env.NODE_ENV === "dev");
 
@@ -1547,6 +1548,7 @@ export function hideAllhighlights(_documant: Document) {
 
     if (ENABLE_CSS_HIGHLIGHTS) {
         CSS.highlights.clear();
+        restoreBoldFixationHighlight();
     }
 
     if (_highlightsContainer) {

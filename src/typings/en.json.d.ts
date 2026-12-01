@@ -995,6 +995,7 @@ declare const data = {
       "title": ""
     },
     "settings": {
+      "boldFixation": "",
       "column": {
         "auto": "",
         "one": "",

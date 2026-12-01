@@ -64,6 +64,7 @@ export const readerConfigInitialState: ReaderConfig = {
     noFootnotes: false,
     noTemporaryNavTargetOutline: false,
     noRuby: false,
+    boldFixation: false,
     darken: undefined,
     ttsAndMediaOverlaysDisableContinuousPlay: false,
 

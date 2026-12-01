@@ -995,6 +995,7 @@
             "title": ""
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "自動",
                 "one": "1欄",

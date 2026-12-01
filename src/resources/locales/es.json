@@ -1009,6 +1009,7 @@
             "title": "Selección de páginas imprimibles"
         },
         "settings": {
+            "boldFixation": "",
             "column": {
                 "auto": "Automático",
                 "one": "1 col.",
