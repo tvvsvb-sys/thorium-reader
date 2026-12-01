@@ -33,4 +33,4 @@ Use the CSS Custom Highlight API (already used by Readium for annotations) inste
 - [x] One formula replaces the short-word special cases: max(1, min(n-1, round(n*amount))) -- identical to before at 0.45 for n=2..20
 - [x] UI: two existing RadioGroup controls under the checkbox, shown only when enabled
 - [x] Verified: i18n-json/typed, tsgo + tsc6, lint, all 6 bundles; E2E in real Thorium: rows hidden until ticked, defaults selected, Extra strong -> 0.06em live, More -> "Cha"->"Chap" live, text/structure + layout unchanged, persists across restart
-- [ ] Windows build + launch test on the fork
+- [x] Windows build + launch test on the fork (run 46770139868, green)
