@@ -1,0 +1,76 @@
+# Fork-only: builds an unsigned Windows (x64) installer and checks that the app launches.
+# The upstream workflows only run on edrlab/thorium-reader (and need EDRLab's signing/telemetry secrets).
+# Steps mirror develop-branch.yml (same pinned actions, same install/package commands), without
+# RELEASE_TAG_CI_NON_PROD_BUILDS so the production Electron fuses are kept.
+name: Fork - Windows installer (unsigned)
+on:
+  workflow_dispatch:
+  push:
+    branches: [ develop ]
+    tags-ignore:
+      - '*'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  windows_installer:
+    if: github.repository != 'edrlab/thorium-reader'
+    runs-on: windows-2025
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+    - name: Checkout
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        persist-credentials: false
+
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      with:
+        node-version: '24'
+        package-manager-cache: false
+        cache: ''
+
+    - run: npm --global install npm
+
+    - run: node --version && npm --version
+
+    - name: NPM install (x64)
+      run: >
+        npm ci --ignore-scripts --foreground-scripts --allow-git=root --cpu=x64 &&
+        cd node_modules/electron &&
+        npm_config_arch=x64 ELECTRON_INSTALL_ARCH=x64 node install.js --cpu=x64 &&
+        cd -
+      shell: bash
+
+    - name: Build and package (npm run package:win)
+      env:
+        USE_HARD_LINKS: 'false' # Electron Builder workaround (as upstream)
+      run: npm run package:win
+
+    - name: Launch test (app must still be running after 30s)
+      run: |
+        $exe = Get-ChildItem -Path release -Recurse -Filter thorium.exe | Select-Object -First 1
+        if (-not $exe) { throw "thorium.exe not found under release/" }
+        $p = Start-Process -FilePath $exe.FullName -PassThru
+        Start-Sleep -Seconds 30
+        $p.Refresh()
+        if ($p.HasExited) { throw "Thorium exited during startup (exit code $($p.ExitCode))" }
+        Write-Host "Thorium is running (pid $($p.Id))"
+        Get-Process -Name thorium -ErrorAction SilentlyContinue | Stop-Process -Force
+      shell: powershell
+
+    - name: Upload installer
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      with:
+        name: thorium-windows-x64-installer-${{ github.run_id }}
+        retention-days: 14
+        compression-level: 0
+        path: |
+          release/*.exe
+          !release/*.appx
+        if-no-files-found: error

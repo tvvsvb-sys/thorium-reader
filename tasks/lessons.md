@@ -9,3 +9,4 @@
 - Don't identify Readium-injected UI by r2-*/R2_* classes: Readium also adds such classes to publication elements and to <html>. Use ids.
 - Compare against an existing setting when a behaviour looks wrong (persistence test with noFootnotes as the control) before assuming a bug in new code.
 - Full `npm run build` gets OOM-killed on 8 GB: build the webpack configs one at a time.
+- Before promising a CI build on a fork, read the workflow's `if:` guards: Thorium's build jobs only run on edrlab/thorium-reader.

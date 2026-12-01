@@ -15,11 +15,14 @@ Use the CSS Custom Highlight API (already used by Readium for annotations) inste
 - [x] UI: checkbox in ReaderSettings/ReadingDisplayCheckboxSettings.tsx + en translation key (other languages fall back)
 - [x] Verify: typescript checks, lint, preload/reader webpack builds, full `npm run build`
 - [x] Verify E2E: run Thorium under Xvfb, import EPUB, toggle setting, screenshot; check position + annotations unaffected
-- [ ] Windows: push to user fork, GitHub Actions builds installer on Windows; confirm it launches
+- [x] Pushed to user fork (feature/bold-word-starts + develop)
+- [ ] Windows: upstream workflows are hard-guarded to edrlab/thorium-reader -> added fork-only `.github/workflows/fork-windows-installer.yml`
+      (same pinned actions + `npm run package:win`, no CI fuse relaxation, launch test: thorium.exe must still run after 30s, uploads installer)
+- [ ] Confirm the workflow run passes and the installer launches
 
 ## Review
 - Implemented as planned, plus one extra hook: preload.ts initial load. When ReadiumCSS is injected by the streamer, readiumCSS() is skipped on load, so bold fixation is applied there unconditionally (idempotent).
 - Found + fixed during E2E: (1) skipping by r2-* class matched the root <html> -> 0 words; (2) Readium also puts r2-*/R2_* classes on publication elements (link target, TTS, focus) -> now skip by id only.
 - Verified: tsgo + tsc6 type checks, full `npm run lint`, all 6 webpack bundles (built one by one: full parallel build is OOM-killed on this 8 GB box, not a code issue).
 - E2E in real Thorium (Electron 44, Xvfb): checkbox in Settings > Advanced toggles it; 1802 word ranges; body innerHTML hash identical before/after (locators/annotations safe); paragraph boxes + scrollWidth identical (no reflow); survives resize and the CSS.highlights.clear() that runs after every settings change; persists across restart and is applied on load; turning off removes it fully.
-- Pending: Windows build via GitHub Actions on the user's fork (needs fork access).
+- Pending: first green run of the fork Windows workflow.
