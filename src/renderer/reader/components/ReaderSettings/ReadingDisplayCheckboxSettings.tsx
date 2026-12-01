@@ -7,6 +7,7 @@
 
 import * as stylesGlobal from "readium-desktop/renderer/assets/styles/global.scss";
 import * as stylesReader from "readium-desktop/renderer/assets/styles/reader-app.scss";
+import * as stylesSettings from "readium-desktop/renderer/assets/styles/components/settings.scss";
 
 import * as React from "react";
 
@@ -15,6 +16,8 @@ import SVG from "readium-desktop/renderer/common/components/SVG";
 import { useReaderConfigAll, useSaveReaderConfigDebounced } from "readium-desktop/renderer/common/hooks/useReaderConfig";
 import { useTranslator } from "readium-desktop/renderer/common/hooks/useTranslator";
 import { IReaderSettingsProps } from "readium-desktop/renderer/reader/components/options-values";
+import { RadioGroupItem } from "readium-desktop/renderer/reader/components/ReaderSettings/ReaderSettings";
+import { RadioGroup } from "readium-desktop/renderer/common/components/RadioGroupComponent";
 
 export const ReadingDisplayCheckboxSettings = ({
     disableRTLFlip,
@@ -28,7 +31,7 @@ export const ReadingDisplayCheckboxSettings = ({
     const [__] = useTranslator();
 
     const set = useSaveReaderConfigDebounced();
-    const { enableMathJax, enablePageBreakMarginIndicators, reduceMotion, noFootnotes, noTemporaryNavTargetOutline, noRuby, boldFixation } = useReaderConfigAll();
+    const { enableMathJax, enablePageBreakMarginIndicators, reduceMotion, noFootnotes, noTemporaryNavTargetOutline, noRuby, boldFixation, boldFixationWeight, boldFixationAmount } = useReaderConfigAll();
 
     const options = [
         {
@@ -156,6 +159,29 @@ export const ReadingDisplayCheckboxSettings = ({
                             </span>
                         </label>
                     </div>
+                    {option.id === "boldFixationCheckBox" && boldFixation ?
+                        <div style={{ margin: "5px 0 15px 35px", display: "flex", flexDirection: "column", gap: "10px" }}>
+                            <div className={stylesSettings.display_options} style={{ minHeight: "unset", alignItems: "center", gap: "10px" }}>
+                                <span aria-hidden style={{ minWidth: "11em" }}>{__("reader.settings.boldFixationWeight")}</span>
+                                <RadioGroup aria-label={__("reader.settings.boldFixationWeight")} orientation="horizontal" style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}
+                                    value={boldFixationWeight} onValueChange={(v) => set({ boldFixationWeight: v })}>
+                                    <RadioGroupItem value="0.02" description={__("reader.settings.boldFixationWeightLight")} />
+                                    <RadioGroupItem value="0.03" description={__("reader.settings.boldFixationWeightMedium")} />
+                                    <RadioGroupItem value="0.045" description={__("reader.settings.boldFixationWeightStrong")} />
+                                    <RadioGroupItem value="0.06" description={__("reader.settings.boldFixationWeightExtra")} />
+                                </RadioGroup>
+                            </div>
+                            <div className={stylesSettings.display_options} style={{ minHeight: "unset", alignItems: "center", gap: "10px" }}>
+                                <span aria-hidden style={{ minWidth: "11em" }}>{__("reader.settings.boldFixationAmount")}</span>
+                                <RadioGroup aria-label={__("reader.settings.boldFixationAmount")} orientation="horizontal" style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}
+                                    value={boldFixationAmount} onValueChange={(v) => set({ boldFixationAmount: v })}>
+                                    <RadioGroupItem value="0.3" description={__("reader.settings.boldFixationAmountLess")} />
+                                    <RadioGroupItem value="0.45" description={__("reader.settings.boldFixationAmountNormal")} />
+                                    <RadioGroupItem value="0.6" description={__("reader.settings.boldFixationAmountMore")} />
+                                </RadioGroup>
+                            </div>
+                        </div>
+                        : <></>}
                 </section>
 
             ))}

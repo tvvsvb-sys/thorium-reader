@@ -9,6 +9,7 @@
 ## What this fork adds
 
 - **New reader setting:** Reader settings (**Aa**) → **Advanced** → **Bold word starts**. It is off by default, and it is remembered between sessions.
+- **Adjustable:** once ticked, choose the **Weight** (Light / Medium / Strong / Extra strong) and the **Amount of each word** in bold (Less / Normal / More). Changes show instantly, without moving the page.
 - **Your book is not modified.** The bold is drawn on top of the text with the browser's CSS Custom Highlight API. Saved reading positions, bookmarks, annotations, search and read-aloud keep working. Page layout does not change.
 - **Works with every theme** (light, sepia, night, high contrast) and with links and italics. Code blocks, maths and languages written without spaces (Chinese, Japanese, Thai…) are left as they are.
 - **Windows installer built automatically.** Every push to `develop` builds an unsigned Windows installer, checks that Thorium starts, and uploads the installer under [Actions](https://github.com/tvvsvb-sys/thorium-reader/actions/workflows/fork-windows-installer.yml) → latest run → **Artifacts**. Because it is not signed with EDRLab's certificate, Windows may warn you: click **More info → Run anyway**.

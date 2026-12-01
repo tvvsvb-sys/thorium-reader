@@ -26,3 +26,11 @@ Use the CSS Custom Highlight API (already used by Readium for annotations) inste
 - Verified: tsgo + tsc6 type checks, full `npm run lint`, all 6 webpack bundles (built one by one: full parallel build is OOM-killed on this 8 GB box, not a code issue).
 - E2E in real Thorium (Electron 44, Xvfb): checkbox in Settings > Advanced toggles it; 1802 word ranges; body innerHTML hash identical before/after (locators/annotations safe); paragraph boxes + scrollWidth identical (no reflow); survives resize and the CSS.highlights.clear() that runs after every settings change; persists across restart and is applied on load; turning off removes it fully.
 - Windows: fork workflow run 46764762356 passed (package:win + launch test); installer uploaded as artifact (14-day retention).
+
+# Feature: adjustable weight + amount (2026-12-02)
+- [x] Settings are the numbers themselves (user's suggestion): boldFixationWeight (text-shadow em, default "0.045" = Strong), boldFixationAmount (share of word, default "0.45")
+- [x] Webview reads them directly (parsed + clamped), no name tables; weight only rewrites the CSS rule, amount rebuilds ranges (cached per amount)
+- [x] One formula replaces the short-word special cases: max(1, min(n-1, round(n*amount))) -- identical to before at 0.45 for n=2..20
+- [x] UI: two existing RadioGroup controls under the checkbox, shown only when enabled
+- [x] Verified: i18n-json/typed, tsgo + tsc6, lint, all 6 bundles; E2E in real Thorium: rows hidden until ticked, defaults selected, Extra strong -> 0.06em live, More -> "Cha"->"Chap" live, text/structure + layout unchanged, persists across restart
+- [ ] Windows build + launch test on the fork

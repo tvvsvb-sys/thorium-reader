@@ -119,6 +119,8 @@ export const computeReadiumCssJsonMessage = (settings: ReaderConfig): IEventPayl
         noRuby: settings.noRuby,
 
         boldFixation: settings.boldFixation,
+        boldFixationWeight: settings.boldFixationWeight,
+        boldFixationAmount: settings.boldFixationAmount,
     };
 
     const jsonMsg: IEventPayload_R2_EVENT_READIUMCSS = { setCSS: cssJson };

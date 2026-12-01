@@ -1017,6 +1017,15 @@
         },
         "settings": {
             "boldFixation": "",
+            "boldFixationAmount": "",
+            "boldFixationAmountLess": "",
+            "boldFixationAmountMore": "",
+            "boldFixationAmountNormal": "",
+            "boldFixationWeight": "",
+            "boldFixationWeightExtra": "",
+            "boldFixationWeightLight": "",
+            "boldFixationWeightMedium": "",
+            "boldFixationWeightStrong": "",
             "column": {
                 "auto": "Авто",
                 "one": "1 столбец",

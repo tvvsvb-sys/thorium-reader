@@ -65,6 +65,8 @@ export const readerConfigInitialState: ReaderConfig = {
     noTemporaryNavTargetOutline: false,
     noRuby: false,
     boldFixation: false,
+    boldFixationWeight: "0.045",
+    boldFixationAmount: "0.45",
     darken: undefined,
     ttsAndMediaOverlaysDisableContinuousPlay: false,
 

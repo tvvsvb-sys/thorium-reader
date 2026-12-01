@@ -1010,6 +1010,15 @@
         },
         "settings": {
             "boldFixation": "",
+            "boldFixationAmount": "",
+            "boldFixationAmountLess": "",
+            "boldFixationAmountMore": "",
+            "boldFixationAmountNormal": "",
+            "boldFixationWeight": "",
+            "boldFixationWeightExtra": "",
+            "boldFixationWeightLight": "",
+            "boldFixationWeightMedium": "",
+            "boldFixationWeightStrong": "",
             "column": {
                 "auto": "Padrão",
                 "one": "1 coluna",

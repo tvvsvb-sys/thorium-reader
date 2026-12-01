@@ -53,6 +53,8 @@ export interface IReadiumCSS {
     noRuby: boolean | undefined;
 
     boldFixation: boolean | undefined;
+    boldFixationWeight: string | undefined;
+    boldFixationAmount: string | undefined;
 
     mathJax: boolean | undefined;
 
@@ -137,6 +139,8 @@ export const readiumCSSDefaults = {
     noRuby: false,
 
     boldFixation: false,
+    boldFixationWeight: "0.045",
+    boldFixationAmount: "0.45",
 
     mathJax: false,
 

@@ -1003,6 +1003,15 @@
         },
         "settings": {
             "boldFixation": "",
+            "boldFixationAmount": "",
+            "boldFixationAmountLess": "",
+            "boldFixationAmountMore": "",
+            "boldFixationAmountNormal": "",
+            "boldFixationWeight": "",
+            "boldFixationWeightExtra": "",
+            "boldFixationWeightLight": "",
+            "boldFixationWeightMedium": "",
+            "boldFixationWeightStrong": "",
             "column": {
                 "auto": "இயல்புநிலை",
                 "one": "1 கோல்",

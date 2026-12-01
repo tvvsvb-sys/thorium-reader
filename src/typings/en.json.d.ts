@@ -996,6 +996,15 @@ declare const data = {
     },
     "settings": {
       "boldFixation": "",
+      "boldFixationAmount": "",
+      "boldFixationAmountLess": "",
+      "boldFixationAmountMore": "",
+      "boldFixationAmountNormal": "",
+      "boldFixationWeight": "",
+      "boldFixationWeightExtra": "",
+      "boldFixationWeightLight": "",
+      "boldFixationWeightMedium": "",
+      "boldFixationWeightStrong": "",
       "column": {
         "auto": "",
         "one": "",

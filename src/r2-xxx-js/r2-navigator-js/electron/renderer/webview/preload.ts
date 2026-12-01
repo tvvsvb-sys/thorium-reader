@@ -2339,7 +2339,7 @@ win.addEventListener("DOMContentLoaded", () => {
             readiumCSS(win.document, readiumcssJson);
         }
         // not covered by streamer-injected ReadiumCSS (needs the DOM), so always applied on load
-        applyBoldFixation(win.document, readiumcssJson.setCSS?.boldFixation);
+        applyBoldFixation(win.document, readiumcssJson.setCSS);
     }
 
     if (!win.READIUM2.isFixedLayout) {

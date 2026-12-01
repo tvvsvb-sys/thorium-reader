@@ -2332,6 +2332,15 @@ declare namespace typed_i18n {
   },
   readonly "settings": {
     readonly "boldFixation": string,
+    readonly "boldFixationAmount": string,
+    readonly "boldFixationAmountLess": string,
+    readonly "boldFixationAmountMore": string,
+    readonly "boldFixationAmountNormal": string,
+    readonly "boldFixationWeight": string,
+    readonly "boldFixationWeightExtra": string,
+    readonly "boldFixationWeightLight": string,
+    readonly "boldFixationWeightMedium": string,
+    readonly "boldFixationWeightStrong": string,
     readonly "column": {
       readonly "auto": string,
       readonly "one": string,
@@ -2751,6 +2760,15 @@ declare namespace typed_i18n {
   (_: "reader.print.title", __?: {}): string;
   (_: "reader.settings", __?: {}): {
   readonly "boldFixation": string,
+  readonly "boldFixationAmount": string,
+  readonly "boldFixationAmountLess": string,
+  readonly "boldFixationAmountMore": string,
+  readonly "boldFixationAmountNormal": string,
+  readonly "boldFixationWeight": string,
+  readonly "boldFixationWeightExtra": string,
+  readonly "boldFixationWeightLight": string,
+  readonly "boldFixationWeightMedium": string,
+  readonly "boldFixationWeightStrong": string,
   readonly "column": {
     readonly "auto": string,
     readonly "one": string,
@@ -2823,6 +2841,15 @@ declare namespace typed_i18n {
   readonly "wordSpacing": string
 };
   (_: "reader.settings.boldFixation", __?: {}): string;
+  (_: "reader.settings.boldFixationAmount", __?: {}): string;
+  (_: "reader.settings.boldFixationAmountLess", __?: {}): string;
+  (_: "reader.settings.boldFixationAmountMore", __?: {}): string;
+  (_: "reader.settings.boldFixationAmountNormal", __?: {}): string;
+  (_: "reader.settings.boldFixationWeight", __?: {}): string;
+  (_: "reader.settings.boldFixationWeightExtra", __?: {}): string;
+  (_: "reader.settings.boldFixationWeightLight", __?: {}): string;
+  (_: "reader.settings.boldFixationWeightMedium", __?: {}): string;
+  (_: "reader.settings.boldFixationWeightStrong", __?: {}): string;
   (_: "reader.settings.column", __?: {}): {
   readonly "auto": string,
   readonly "one": string,

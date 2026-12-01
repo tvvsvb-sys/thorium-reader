@@ -1031,6 +1031,15 @@
         },
         "settings": {
             "boldFixation": "",
+            "boldFixationAmount": "",
+            "boldFixationAmountLess": "",
+            "boldFixationAmountMore": "",
+            "boldFixationAmountNormal": "",
+            "boldFixationWeight": "",
+            "boldFixationWeightExtra": "",
+            "boldFixationWeightLight": "",
+            "boldFixationWeightMedium": "",
+            "boldFixationWeightStrong": "",
             "column": {
                 "auto": "افتراضي",
                 "one": "عمود واحد",

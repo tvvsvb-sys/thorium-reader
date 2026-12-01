@@ -22,8 +22,15 @@ const WORD_REGEXP = /\p{L}[\p{L}\p{M}'’­]*/gu;
 // scripts written without spaces between words
 const NO_WORD_SPACING_REGEXP = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
 
-export const boldFixationLength = (wordLength: number): number =>
-    wordLength <= 3 ? 1 : wordLength === 4 ? 2 : Math.round(wordLength * 0.45);
+// settings are plain numbers (strings in ReaderConfig): parsed and clamped to sane ranges
+const settingNumber = (value: string | undefined, fallback: number, min: number, max: number): number => {
+    const n = parseFloat(value);
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback;
+};
+
+// at least one letter in bold, at least one left plain
+export const boldFixationLength = (wordLength: number, amount = 0.45): number =>
+    Math.max(1, Math.min(wordLength - 1, Math.round(wordLength * amount)));
 
 // Readium's injected UI containers carry r2-/R2_ ids. Not classes: those are also
 // set on publication elements (link target, TTS utterance, focus outline...).
@@ -42,7 +49,7 @@ const isSkipped = (textNode: Node, body: HTMLElement): boolean => {
     return false;
 };
 
-export function buildBoldFixationRanges(documant: Document): Range[] {
+export function buildBoldFixationRanges(documant: Document, amount?: number): Range[] {
     const ranges: Range[] = [];
     if (!documant.body) {
         return ranges;
@@ -61,7 +68,7 @@ export function buildBoldFixationRanges(documant: Document): Range[] {
             }
             const range = documant.createRange();
             range.setStart(node, match.index);
-            range.setEnd(node, match.index + boldFixationLength(word.length));
+            range.setEnd(node, match.index + boldFixationLength(word.length, amount));
             ranges.push(range);
         }
     }
@@ -69,33 +76,44 @@ export function buildBoldFixationRanges(documant: Document): Range[] {
 }
 
 let _boldFixationHighlight: Highlight | undefined;
+let _boldFixationHighlightAmount: number | undefined;
 
-export function applyBoldFixation(documant: Document, enabled: boolean | undefined) {
+export function applyBoldFixation(
+    documant: Document,
+    settings: { boldFixation?: boolean, boldFixationWeight?: string, boldFixationAmount?: string } | undefined,
+) {
     if (!CSS.highlights) {
         return;
     }
 
-    if (!enabled) {
+    if (!settings?.boldFixation) {
         CSS.highlights.delete(BOLD_FIXATION_HIGHLIGHT_NAME);
         _boldFixationHighlight = undefined;
         documant.getElementById(BOLD_FIXATION_STYLE_ID)?.remove();
         return;
     }
 
-    if (!documant.getElementById(BOLD_FIXATION_STYLE_ID)) {
-        const style = documant.createElement("style");
+    let style = documant.getElementById(BOLD_FIXATION_STYLE_ID);
+    if (!style) {
+        style = documant.createElement("style");
         style.setAttribute("id", BOLD_FIXATION_STYLE_ID);
-        // faux bold that follows the text colour (themes, links), see ::highlight() allowed properties
-        style.textContent = `::highlight(${BOLD_FIXATION_HIGHLIGHT_NAME}) { text-shadow: 0.03em 0 0 currentColor, -0.01em 0 0 currentColor; }`;
         (documant.head || documant.documentElement).appendChild(style);
     }
+    // faux bold that follows the text colour (themes, links), see ::highlight() allowed properties
+    const weight = settingNumber(settings.boldFixationWeight, 0.045, 0, 0.08); // em; glyphs smear beyond ~0.06
+    const css = `::highlight(${BOLD_FIXATION_HIGHLIGHT_NAME}) { text-shadow: ${weight}em 0 0 currentColor, -${+(weight / 3).toFixed(3)}em 0 0 currentColor; }`;
+    if (style.textContent !== css) {
+        style.textContent = css;
+    }
 
-    if (!_boldFixationHighlight) {
+    const amount = settingNumber(settings.boldFixationAmount, 0.45, 0.1, 0.9);
+    if (!_boldFixationHighlight || _boldFixationHighlightAmount !== amount) {
         _boldFixationHighlight = new Highlight();
-        for (const range of buildBoldFixationRanges(documant)) {
+        for (const range of buildBoldFixationRanges(documant, amount)) {
             _boldFixationHighlight.add(range);
         }
         _boldFixationHighlight.priority = -1; // below annotations, search and TTS highlights
+        _boldFixationHighlightAmount = amount;
     }
     CSS.highlights.set(BOLD_FIXATION_HIGHLIGHT_NAME, _boldFixationHighlight);
 }

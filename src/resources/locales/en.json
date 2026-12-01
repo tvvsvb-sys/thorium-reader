@@ -1003,6 +1003,15 @@
         },
         "settings": {
             "boldFixation": "Bold word starts",
+            "boldFixationAmount": "Amount of each word",
+            "boldFixationAmountLess": "Less",
+            "boldFixationAmountMore": "More",
+            "boldFixationAmountNormal": "Normal",
+            "boldFixationWeight": "Weight",
+            "boldFixationWeightExtra": "Extra strong",
+            "boldFixationWeightLight": "Light",
+            "boldFixationWeightMedium": "Medium",
+            "boldFixationWeightStrong": "Strong",
             "column": {
                 "auto": "Default",
                 "one": "1 col",

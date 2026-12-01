@@ -73,6 +73,8 @@ export interface ReaderConfigStrings extends ReaderConfigStringsAdjustables {
     theme: TTheme;
     colCount: string;
     font: string;
+    boldFixationWeight: string; // text-shadow width in em, e.g. "0.045"
+    boldFixationAmount: string; // share of each word in bold, e.g. "0.45"
 }
 
 export interface ReaderConfigBooleans {

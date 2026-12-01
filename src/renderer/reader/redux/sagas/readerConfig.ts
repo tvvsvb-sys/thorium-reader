@@ -305,6 +305,8 @@ function* readerConfigChanged(action: readerActions.setConfig.TAction): SagaGene
         isNotNil(payload.noTemporaryNavTargetOutline) ||
         isNotNil(payload.noRuby)            ||
         isNotNil(payload.boldFixation)      ||
+        isNotNil(payload.boldFixationWeight) ||
+        isNotNil(payload.boldFixationAmount) ||
         isNotNil(payload.darken)
     ) {
         readiumCssUpdate(computeReadiumCssJsonMessage(readerConfig));

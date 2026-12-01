@@ -492,7 +492,7 @@ export const readiumCSS = (documant: Document, messageJson: IEventPayload_R2_EVE
 
     readiumCSSSet(documant, messageJson, _isVerticalWritingMode, _isRTL);
 
-    applyBoldFixation(documant, messageJson?.setCSS?.boldFixation);
+    applyBoldFixation(documant, messageJson?.setCSS);
 
     if (messageJson && messageJson.setCSS && !messageJson.setCSS.noFootnotes) {
         checkHiddenFootNotes(documant);

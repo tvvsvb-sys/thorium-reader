@@ -10,3 +10,5 @@
 - Compare against an existing setting when a behaviour looks wrong (persistence test with noFootnotes as the control) before assuming a bug in new code.
 - Full `npm run build` gets OOM-killed on 8 GB: build the webpack configs one at a time.
 - Before promising a CI build on a fork, read the workflow's `if:` guards: Thorium's build jobs only run on edrlab/thorium-reader.
+- When a "DOM unchanged" check fails, diff before concluding: Readium itself adds classes (r2-link-target) on settings changes. Compare text/structure, not class attributes.
+- Prefer settings that hold the actual value (number) over named presets mapped in code: fewer moving parts (user's suggestion).
