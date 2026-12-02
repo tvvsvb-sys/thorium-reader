@@ -892,6 +892,15 @@
         "bookmarks": {
             "index": "{{- index}} skirtukas"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "išjungti garsą",
             "unmute": "įjungti garsą"
@@ -1034,6 +1043,7 @@
             },
             "customFontSelected": "Pasirinkote asmeninį šriftą",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "Atvaizdavimas",
             "disposition": {
                 "title": "Išdėstymas"

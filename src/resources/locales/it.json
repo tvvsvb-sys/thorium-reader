@@ -886,6 +886,15 @@
         "bookmarks": {
             "index": "Segnalibro {{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "disattiva audio",
             "unmute": "Attiva audio"
@@ -1027,6 +1036,7 @@
             },
             "customFontSelected": "Hai scelto un font personale",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "Visualizzazione",
             "disposition": {
                 "title": "Impaginazione"

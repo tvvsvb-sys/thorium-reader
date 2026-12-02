@@ -2215,6 +2215,15 @@ declare namespace typed_i18n {
     }
   },
   readonly "bookmarks": { readonly "index": string },
+  readonly "dictionary": {
+    readonly "adjective": string,
+    readonly "adverb": string,
+    readonly "close": string,
+    readonly "notFound": string,
+    readonly "noun": string,
+    readonly "title": string,
+    readonly "verb": string
+  },
   readonly "divina": { readonly "mute": string, readonly "unmute": string },
   readonly "dock": {
     readonly "dockDefault": string,
@@ -2349,6 +2358,7 @@ declare namespace typed_i18n {
     },
     readonly "customFontSelected": string,
     readonly "deactivateTextFormatting": string,
+    readonly "dictionaryPopup": string,
     readonly "display": string,
     readonly "disposition": { readonly "title": string },
     readonly "enablePageBreakMarginIndicators": string,
@@ -2529,6 +2539,22 @@ declare namespace typed_i18n {
   (_: "reader.annotations.type.underline", __?: {}): string;
   (_: "reader.bookmarks", __?: {}): { readonly "index": string };
   (_: "reader.bookmarks.index", __?: {}): string;
+  (_: "reader.dictionary", __?: {}): {
+  readonly "adjective": string,
+  readonly "adverb": string,
+  readonly "close": string,
+  readonly "notFound": string,
+  readonly "noun": string,
+  readonly "title": string,
+  readonly "verb": string
+};
+  (_: "reader.dictionary.adjective", __?: {}): string;
+  (_: "reader.dictionary.adverb", __?: {}): string;
+  (_: "reader.dictionary.close", __?: {}): string;
+  (_: "reader.dictionary.notFound", __?: {}): string;
+  (_: "reader.dictionary.noun", __?: {}): string;
+  (_: "reader.dictionary.title", __?: {}): string;
+  (_: "reader.dictionary.verb", __?: {}): string;
   (_: "reader.divina", __?: {}): { readonly "mute": string, readonly "unmute": string };
   (_: "reader.divina.mute", __?: {}): string;
   (_: "reader.divina.unmute", __?: {}): string;
@@ -2777,6 +2803,7 @@ declare namespace typed_i18n {
   },
   readonly "customFontSelected": string,
   readonly "deactivateTextFormatting": string,
+  readonly "dictionaryPopup": string,
   readonly "display": string,
   readonly "disposition": { readonly "title": string },
   readonly "enablePageBreakMarginIndicators": string,
@@ -2862,6 +2889,7 @@ declare namespace typed_i18n {
   (_: "reader.settings.column.two", __?: {}): string;
   (_: "reader.settings.customFontSelected", __?: {}): string;
   (_: "reader.settings.deactivateTextFormatting", __?: {}): string;
+  (_: "reader.settings.dictionaryPopup", __?: {}): string;
   (_: "reader.settings.display", __?: {}): string;
   (_: "reader.settings.disposition", __?: {}): { readonly "title": string };
   (_: "reader.settings.disposition.title", __?: {}): string;

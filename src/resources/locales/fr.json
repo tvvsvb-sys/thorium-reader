@@ -886,6 +886,15 @@
         "bookmarks": {
             "index": "Bookmark N°{{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "Désactiver le son",
             "unmute": "Activer le son"
@@ -1027,6 +1036,7 @@
             },
             "customFontSelected": "Vous avez sélectionné une police personnelle",
             "deactivateTextFormatting": "Désactiver la mise en forme du texte",
+            "dictionaryPopup": "",
             "display": "Affichage",
             "disposition": {
                 "title": "Pagination"

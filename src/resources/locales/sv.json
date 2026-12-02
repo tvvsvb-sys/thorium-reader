@@ -880,6 +880,15 @@
         "bookmarks": {
             "index": "Bokmärke {{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "stäng av ljud",
             "unmute": "slå på ljud"
@@ -1020,6 +1029,7 @@
             },
             "customFontSelected": "Du har valt ett eget typsnitt",
             "deactivateTextFormatting": "Inaktivera textformatering",
+            "dictionaryPopup": "",
             "display": "Visning",
             "disposition": {
                 "title": "Layout"

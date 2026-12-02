@@ -880,6 +880,15 @@
         "bookmarks": {
             "index": ""
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "გაჩუმება",
             "unmute": "ხმის ჩართვა"
@@ -1020,6 +1029,7 @@
             },
             "customFontSelected": "",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "გამოსახულება",
             "disposition": {
                 "title": "განლაგება"

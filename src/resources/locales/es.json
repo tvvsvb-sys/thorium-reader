@@ -886,6 +886,15 @@
         "bookmarks": {
             "index": "Marcador {{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "silenciar",
             "unmute": "dejar de silenciar"
@@ -1027,6 +1036,7 @@
             },
             "customFontSelected": "Has elegido una fuente personalizada",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "Visualización",
             "disposition": {
                 "title": "Disposición"

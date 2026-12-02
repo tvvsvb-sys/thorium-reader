@@ -31,7 +31,7 @@ export const ReadingDisplayCheckboxSettings = ({
     const [__] = useTranslator();
 
     const set = useSaveReaderConfigDebounced();
-    const { enableMathJax, enablePageBreakMarginIndicators, reduceMotion, noFootnotes, noTemporaryNavTargetOutline, noRuby, boldFixation, boldFixationWeight, boldFixationAmount } = useReaderConfigAll();
+    const { enableMathJax, enablePageBreakMarginIndicators, reduceMotion, noFootnotes, noTemporaryNavTargetOutline, noRuby, boldFixation, boldFixationWeight, boldFixationAmount, dictionaryPopup } = useReaderConfigAll();
 
     const options = [
         {
@@ -41,6 +41,15 @@ export const ReadingDisplayCheckboxSettings = ({
             checked: boldFixation,
             onChange: () => {
                 set({ boldFixation: !boldFixation });
+            },
+        },
+        {
+            id: "dictionaryPopupCheckBox",
+            name: "dictionaryPopupCheckBox",
+            label: __("reader.settings.dictionaryPopup"),
+            checked: dictionaryPopup,
+            onChange: () => {
+                set({ dictionaryPopup: !dictionaryPopup });
             },
         },
         {

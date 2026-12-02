@@ -904,6 +904,15 @@
         "bookmarks": {
             "index": "{{- index}} الإشاراة المرجعية"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "كتم الصوت",
             "unmute": "إلغاء كتم الصوت"
@@ -1048,6 +1057,7 @@
             },
             "customFontSelected": "لقد اخترت خطاً شخصياً",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "العرض",
             "disposition": {
                 "title": "التخطيط"

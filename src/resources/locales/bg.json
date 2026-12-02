@@ -880,6 +880,15 @@
         "bookmarks": {
             "index": ""
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "заглуши звука",
             "unmute": "включване на звука"
@@ -1020,6 +1029,7 @@
             },
             "customFontSelected": "",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "Екран",
             "disposition": {
                 "title": "Оформление"

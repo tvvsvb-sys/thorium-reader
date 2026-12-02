@@ -1,6 +1,6 @@
-# Thorium Reader — with "Bold word starts" (bionic-style reading)
+# Thorium Reader — with "Bold word starts" (bionic-style reading), offline dictionary and reading fonts
 
-> **This is a fork of [edrlab/thorium-reader](https://github.com/edrlab/thorium-reader) that adds one feature: bionic-style reading.**
+> **This is a fork of [edrlab/thorium-reader](https://github.com/edrlab/thorium-reader) that adds bionic-style reading, an offline dictionary popup, extra reading fonts and a proper full-screen mode.**
 >
 > **Bold word starts** shows the first part of every word in bold, to help your eyes move through the text. Many readers with ADHD or dyslexia find this makes reading easier.
 >
@@ -12,6 +12,9 @@
 - **Adjustable:** once ticked, choose the **Weight** (Light / Medium / Strong / Extra strong) and the **Amount of each word** in bold (Less / Normal / More). Changes show instantly, without moving the page.
 - **Your book is not modified.** The bold is drawn on top of the text with the browser's CSS Custom Highlight API. Saved reading positions, bookmarks, annotations, search and read-aloud keep working. Page layout does not change.
 - **Works with every theme** (light, sepia, night, high contrast) and with links and italics. Code blocks, maths and languages written without spaces (Chinese, Japanese, Thai…) are left as they are.
+- **Offline dictionary popup:** select a single word and a small card shows its meanings (English, WordNet 3.1, ~83,000 words, works offline). It understands word forms (studies → study, ran → run, mice → mouse), never covers the selected word (it moves to the top when the word is near the bottom), and closes with Escape. Settings (**Aa**) → **Advanced** → **Dictionary popup** (on by default).
+- **More reading fonts:** Atkinson Hyperlegible, Lexend, Literata and OpenDyslexic in the **Typeface** list, bundled with the app (OFL licence).
+- **Proper full screen:** the Zen mode button now also makes the window truly full screen. Leave with the exit button, the shortcut or **Escape**.
 - **Windows installer built automatically.** Every push to `develop` builds an unsigned Windows installer, checks that Thorium starts, and uploads the installer under [Actions](https://github.com/tvvsvb-sys/thorium-reader/actions/workflows/fork-windows-installer.yml) → latest run → **Artifacts**. Because it is not signed with EDRLab's certificate, Windows may warn you: click **More info → Run anyway**.
 
 Code changes: [`bold-fixation.ts`](https://github.com/tvvsvb-sys/thorium-reader/blob/develop/src/r2-xxx-js/r2-navigator-js/electron/renderer/webview/bold-fixation.ts) (the feature itself), plus the setting and checkbox wired through Thorium's normal reader-settings code. See the [commit history](https://github.com/tvvsvb-sys/thorium-reader/commits/develop) for the full diff.

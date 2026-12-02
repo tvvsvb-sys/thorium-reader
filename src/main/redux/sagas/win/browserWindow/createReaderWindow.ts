@@ -85,6 +85,9 @@ export function* createReaderWindow(publicationIdentifier: string, manifestUrl: 
     readerWindow.on("blur", () => {
         readerWindow.webContents?.send("window-blur");
     });
+    readerWindow.on("leave-full-screen", () => {
+        readerWindow.webContents?.send("window-leave-full-screen");
+    });
 
     const pathBase64 = manifestUrl.replace(/.*\/pub\/(.*)\/manifest.json/, "$1");
     const pathDecoded = Buffer.from(decodeURIComponent(pathBase64), "base64").toString("utf8");

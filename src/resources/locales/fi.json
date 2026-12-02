@@ -880,6 +880,15 @@
         "bookmarks": {
             "index": "Kirjanmerkki{{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "mykistä",
             "unmute": "poista mykistys"
@@ -1020,6 +1029,7 @@
             },
             "customFontSelected": "Olet valinnut oman fontin",
             "deactivateTextFormatting": "Poista tekstin muotoilu käytöstä",
+            "dictionaryPopup": "",
             "display": "Näyttöasetukset",
             "disposition": {
                 "title": "Asettelu"

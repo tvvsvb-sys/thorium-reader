@@ -880,6 +880,15 @@
         "bookmarks": {
             "index": "Järjehoidja {{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "summuta heli",
             "unmute": "lõpeta heli summutamine"
@@ -1020,6 +1029,7 @@
             },
             "customFontSelected": "sa oled eelistanud kasutada isiklikku kirjatüüpi",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "Ekraanivaade",
             "disposition": {
                 "title": "Paigutus"

@@ -886,6 +886,15 @@
         "bookmarks": {
             "index": ""
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "isključi zvuk",
             "unmute": "uključi zvuk"
@@ -1027,6 +1036,7 @@
             },
             "customFontSelected": "",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "Prikaz",
             "disposition": {
                 "title": "Izgled"

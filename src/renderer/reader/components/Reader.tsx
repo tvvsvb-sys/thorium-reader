@@ -59,6 +59,7 @@ import {
 } from "readium-desktop/renderer/common/keyboard";
 import { NavigationAnnouncement, NavigationAnnouncementHandle } from "readium-desktop/renderer/reader/components/NavigationAnnouncement";
 import ReaderFooter from "readium-desktop/renderer/reader/components/ReaderFooter";
+import { DICTIONARY_POPUP_CLOSE_EVENT, DictionaryPopup } from "readium-desktop/renderer/reader/components/DictionaryPopup";
 import ReaderHeader from "readium-desktop/renderer/reader/components/ReaderHeader";
 import { normalizeLocatorProgressionForPublication } from "readium-desktop/renderer/reader/locatorProgression";
 import {
@@ -1065,8 +1066,30 @@ class Reader extends React.Component<IProps, IState> {
         if (this.state.fxlZoomPercent !== fxlZoom) {
             this.fixedLayoutZoomPercentDebounced(fxlZoom);
         }
+        // Zen mode also puts the reader window in real (OS) full screen
+        if (zen !== this.state.zenMode && zen !== this.state.fullscreen) {
+            this.props.toggleFullscreen(zen);
+            this.setState({ zenMode: zen, fxlZoomPercent: fxlZoom, fullscreen: zen });
+            return;
+        }
         this.setState({ zenMode: zen, fxlZoomPercent: fxlZoom });
     }
+
+    // the window can leave full screen on its own (e.g. F11, OS gesture): bring the toolbars back too
+    private onWindowLeaveFullScreen = () => {
+        if (this.state.zenMode || this.state.fullscreen) {
+            this.setState({ zenMode: false, fullscreen: false });
+        }
+    };
+
+    // single Escape listener (the keyboard registry runs the first match only): dictionary card first, then Zen
+    private onKeyboardEscape = () => {
+        if (document.querySelector("[data-dictionary-popup]")) {
+            window.dispatchEvent(new Event(DICTIONARY_POPUP_CLOSE_EVENT));
+        } else if (this.state.zenMode && !document.querySelector("[role=\"dialog\"]")) {
+            this.setZenModeAndFXLZoom(false, this.state.fxlZoomPercent);
+        }
+    };
 
     public render(): React.ReactElement<{}> {
 
@@ -1421,6 +1444,7 @@ class Reader extends React.Component<IProps, IState> {
                         </div>
                     </div>
                 </div>
+                <DictionaryPopup />
                 { !this.state.zenMode ?
                 <ReaderFooter
                     historyCanGoBack={this.state.historyCanGoBack}
@@ -1564,6 +1588,11 @@ class Reader extends React.Component<IProps, IState> {
             true, // listen for key up (not key down)
             this.props.keyboardShortcuts.ToggleReaderZenMode,
             this.onKeyboardZenMode);
+        registerKeyboardListener(
+            true, // listen for key up (not key down)
+            { key: "Escape" },
+            this.onKeyboardEscape);
+        ipcRenderer.on("window-leave-full-screen", this.onWindowLeaveFullScreen);
 
         registerKeyboardListener(
             true, // listen for key up (not key down)
@@ -1688,6 +1717,8 @@ class Reader extends React.Component<IProps, IState> {
         unregisterKeyboardListener(this.onKeyboardFocusToolbar);
         unregisterKeyboardListener(this.onKeyboardFullScreen);
         unregisterKeyboardListener(this.onKeyboardZenMode);
+        unregisterKeyboardListener(this.onKeyboardEscape);
+        ipcRenderer.removeListener("window-leave-full-screen", this.onWindowLeaveFullScreen);
         unregisterKeyboardListener(this.onKeyboardInfo);
         unregisterKeyboardListener(this.onKeyboardInfoWhereAmI);
         unregisterKeyboardListener(this.onKeyboardInfoWhereAmISpeak);

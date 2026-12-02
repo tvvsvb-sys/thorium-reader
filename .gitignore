@@ -8,6 +8,8 @@ node_modules
 .DS_Store
 lcp.node
 external-assets/*
+# offline dictionary data is committed (built by scripts/build-dictionary.mjs)
+!external-assets/dictionary/
 .zed
 .flox/cache
 .flox/log

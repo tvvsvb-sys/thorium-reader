@@ -880,6 +880,15 @@
         "bookmarks": {
             "index": "Lesezeichen {{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "Audio stummschalten",
             "unmute": "Ton einschalten"
@@ -1020,6 +1029,7 @@
             },
             "customFontSelected": "Sie haben eine persönliche Schriftart gewählt",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "Lesefluss",
             "disposition": {
                 "title": "Layout"

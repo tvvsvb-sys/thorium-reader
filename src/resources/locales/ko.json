@@ -874,6 +874,15 @@
         "bookmarks": {
             "index": ""
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "오디오 음소거",
             "unmute": "오디오 음소거 해제"
@@ -1013,6 +1022,7 @@
             },
             "customFontSelected": "",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "디스플레이",
             "disposition": {
                 "title": "레이아웃"

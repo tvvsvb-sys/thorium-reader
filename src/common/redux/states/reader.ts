@@ -65,6 +65,7 @@ export const readerConfigInitialState: ReaderConfig = {
     noTemporaryNavTargetOutline: false,
     noRuby: false,
     boldFixation: false,
+    dictionaryPopup: true,
     boldFixationWeight: "0.045",
     boldFixationAmount: "0.45",
     darken: undefined,

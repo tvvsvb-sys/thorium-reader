@@ -55,6 +55,14 @@ jobs:
         USE_HARD_LINKS: 'false' # Electron Builder workaround (as upstream)
       run: npm run package:win
 
+    - name: Check bundled data (dictionary + extra fonts)
+      run: |
+        foreach ($f in @("dist\external-assets\dictionary\en\exceptions.json.gz", "dist\external-assets\dictionary\en\a.json.gz", "dist\ReadiumCSS\fonts\extra-fonts.css")) {
+          if (-not (Test-Path $f)) { throw "missing $f" }
+        }
+        Write-Host "dictionary and fonts present"
+      shell: powershell
+
     - name: Launch test (app must still be running after 30s)
       run: |
         $exe = Get-ChildItem -Path release -Recurse -Filter thorium.exe | Select-Object -First 1

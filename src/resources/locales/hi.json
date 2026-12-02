@@ -880,6 +880,15 @@
         "bookmarks": {
             "index": "बुकमार्क {{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "ऑडियो म्यूट करें",
             "unmute": "ऑडियो अनम्यूट करें"
@@ -1020,6 +1029,7 @@
             },
             "customFontSelected": "आपने एक व्यक्तिगत फ़ॉन्ट चुना है",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "प्रदर्शन",
             "disposition": {
                 "title": "लेआउट"

@@ -892,6 +892,15 @@
         "bookmarks": {
             "index": "Закладка {{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "отключить звук",
             "unmute": "включить звук"
@@ -1034,6 +1043,7 @@
             },
             "customFontSelected": "Вы выбрали персональный шрифт",
             "deactivateTextFormatting": "Отключить форматирование текста",
+            "dictionaryPopup": "",
             "display": "Отображение",
             "disposition": {
                 "title": "Макет"

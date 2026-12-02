@@ -880,6 +880,15 @@
         "bookmarks": {
             "index": "Σελιδοδείκτης {{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "σίγαση ήχου",
             "unmute": "ενεργοποίηση ήχου"
@@ -1020,6 +1029,7 @@
             },
             "customFontSelected": "Έχεις επιλέξει μια προσωπική γραμματοσειρά",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "Εμφάνιση",
             "disposition": {
                 "title": "Διάταξη"

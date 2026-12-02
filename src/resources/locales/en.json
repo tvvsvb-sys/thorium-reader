@@ -880,6 +880,15 @@
         "bookmarks": {
             "index": "Bookmark {{- index}}"
         },
+        "dictionary": {
+            "adjective": "adjective",
+            "adverb": "adverb",
+            "close": "Close dictionary",
+            "notFound": "No definition found.",
+            "noun": "noun",
+            "title": "Dictionary",
+            "verb": "verb"
+        },
         "divina": {
             "mute": "mute audio",
             "unmute": "unmute audio"
@@ -1020,6 +1029,7 @@
             },
             "customFontSelected": "You have chosen a personal font",
             "deactivateTextFormatting": "Deactivate text formatting",
+            "dictionaryPopup": "Dictionary popup (select one word)",
             "display": "Display",
             "disposition": {
                 "title": "Layout"

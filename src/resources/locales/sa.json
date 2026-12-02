@@ -880,6 +880,15 @@
         "bookmarks": {
             "index": "पुस्तकचिह्नम् {{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "ध्वनिं मौनयतु",
             "unmute": "ध्वनिं प्रवर्तयतु"
@@ -1020,6 +1029,7 @@
             },
             "customFontSelected": "व्यक्तिगतम् अक्षररूपं चितम्",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "प्रदर्शनम्",
             "disposition": {
                 "title": "रचना"

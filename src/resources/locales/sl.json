@@ -892,6 +892,15 @@
         "bookmarks": {
             "index": "Zaznamek {{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "izklopi zvok",
             "unmute": "vklopi zvok"
@@ -1034,6 +1043,7 @@
             },
             "customFontSelected": "Izbrana je pisava po meri",
             "deactivateTextFormatting": "Onemogoči oblikovanje besedila",
+            "dictionaryPopup": "",
             "display": "Zaslon",
             "disposition": {
                 "title": "Postavitev"

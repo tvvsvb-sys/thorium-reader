@@ -880,6 +880,15 @@
         "bookmarks": {
             "index": "Yer imi {{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "sesi kapat",
             "unmute": "sesi aç"
@@ -1020,6 +1029,7 @@
             },
             "customFontSelected": "Kişisel bir yazı tipi seçtiniz",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "Görüntüleme",
             "disposition": {
                 "title": "Düzen"

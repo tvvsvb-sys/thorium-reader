@@ -892,6 +892,15 @@
         "bookmarks": {
             "index": "Zakładka {{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "wycisz dźwięk",
             "unmute": "włącz dźwięk"
@@ -1034,6 +1043,7 @@
             },
             "customFontSelected": "Wybrano własną czcionkę",
             "deactivateTextFormatting": "Wyłącz formatowanie tekstu",
+            "dictionaryPopup": "",
             "display": "Wyświetlanie",
             "disposition": {
                 "title": "Układ"

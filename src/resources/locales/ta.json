@@ -880,6 +880,15 @@
         "bookmarks": {
             "index": "புக்மார்க்கு {{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "முடக்கு ஆடியோ",
             "unmute": "இயக்க ஆடியோ"
@@ -1020,6 +1029,7 @@
             },
             "customFontSelected": "நீங்கள் ஒரு தனிப்பட்ட எழுத்துருவைத் தேர்ந்தெடுத்துள்ளீர்கள்",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "காட்சி",
             "disposition": {
                 "title": "மனையமைவு"

@@ -880,6 +880,15 @@
         "bookmarks": {
             "index": "Bladwijzer {{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "demp geluid",
             "unmute": "geluid aan"
@@ -1020,6 +1029,7 @@
             },
             "customFontSelected": "Je hebt een eigen lettertype gekozen",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "Weergave",
             "disposition": {
                 "title": "Indeling"

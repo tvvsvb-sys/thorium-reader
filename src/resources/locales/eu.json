@@ -880,6 +880,15 @@
         "bookmarks": {
             "index": ""
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "isildu",
             "unmute": "isiltzeari utzi"
@@ -1020,6 +1029,7 @@
             },
             "customFontSelected": "",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "Bistaratzea",
             "disposition": {
                 "title": "Xedapena"

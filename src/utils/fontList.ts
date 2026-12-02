@@ -48,6 +48,24 @@ export const FONT_LIST: Font[] =
     label: "Monospace",
     fontFamily: "\"Andale Mono\", Consolas, monospace",
 },
+// bundled reading fonts (src/resources/ReadiumCSS/fonts/extra-fonts.css): the id is the CSS font family name
+{
+    id: "Atkinson Hyperlegible Next",
+    label: "Atkinson Hyperlegible",
+    fontFamily: "\"Atkinson Hyperlegible Next\", sans-serif",
+}, {
+    id: "Lexend",
+    label: "Lexend",
+    fontFamily: "Lexend, sans-serif",
+}, {
+    id: "Literata",
+    label: "Literata",
+    fontFamily: "Literata, serif",
+}, {
+    id: "OpenDyslexic",
+    label: "OpenDyslexic",
+    fontFamily: "OpenDyslexic, sans-serif",
+},
 // {
 //     id: FONT_ID_VOID,
 //     label: "...",

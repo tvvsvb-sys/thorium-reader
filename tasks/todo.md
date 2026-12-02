@@ -34,3 +34,65 @@ Use the CSS Custom Highlight API (already used by Readium for annotations) inste
 - [x] UI: two existing RadioGroup controls under the checkbox, shown only when enabled
 - [x] Verified: i18n-json/typed, tsgo + tsc6, lint, all 6 bundles; E2E in real Thorium: rows hidden until ticked, defaults selected, Extra strong -> 0.06em live, More -> "Cha"->"Chap" live, text/structure + layout unchanged, persists across restart
 - [x] Windows build + launch test on the fork (run 46770139868, green)
+
+# Feature: offline dictionary popup (APPROVED 2026-12-02)
+
+## Findings (research only, no code changed)
+- Data: WordNet 3.1 (`wordnet-db` on npm, MIT-packaged, WordNet licence is permissive; ~35 MB raw, ~150k English words)
+- Selected text already reaches the reader's Redux state: `state.reader.locator.selectionInfo.cleanText` + `selectionIsNew` (no Readium changes needed)
+- Selections carry text but NOT screen position -> a popup next to the word would need Readium navigator changes; a fixed small card does not
+- Reader page is served via the `filex://` protocol from the app folder, so it can fetch files shipped in `external-assets/` directly (no main-process API plumbing)
+
+## Plan
+- [x] Data: one-off script `scripts/build-dictionary.mjs` turns WordNet into compact gzipped shards by first letter
+      (`external-assets/dictionary/en/a.json.gz` ...) + irregular-forms table (ran->run, mice->mouse); commit shards + WordNet licence. No new runtime dependency.
+- [x] Lookup (reader renderer, `src/renderer/reader/dictionary/`): normalise word, WordNet "morphy" rules (studies->study, running->run, better->good),
+      load only the needed shard with fetch + DecompressionStream, cache in memory
+- [x] UI `DictionaryPopup.tsx`: when ONE word is selected -> small card above the progress bar: word, type (noun/verb/...), short meanings, one example;
+      "No definition found" otherwise; closes on Escape / X / clearing the selection; theme colours; screen-reader friendly; doesn't steal focus
+- [x] Multi-word selections -> no popup (highlighting/notes unaffected)
+- [x] Setting: "Dictionary popup" checkbox in Settings > Advanced (default ON), English labels
+- [x] Verify: Jest tests for word-form edge cases, type checks, lint, all bundles; real-Thorium E2E (select word -> correct meaning; multi-word -> none;
+      setting off -> none; bold word starts still fine); Windows build + launch test; note installer size increase
+- [x] README: add the feature
+
+## Decisions (user, 2026-12-02)
+- "Go with the plan", in this session: card above the progress bar, on by default, English only, fonts as listed
+- PLUS: the card must never cover the selected word -> alternate position (e.g. top of the reading area) when the word is close to the card.
+  Needs the selection's on-screen position: add an optional rect to the selection event from the webview (minimal navigator change, not stored in notes)
+
+# Feature: more reading fonts (APPROVED 2026-12-02)
+
+## Findings
+- Bundled book fonts live in `src/resources/ReadiumCSS/fonts/` with `@font-face` in `ReadiumCSS-before.css` (how AccessibleDfA works today)
+- `fontList.ts` entries whose id is not a known preset are passed through as the font-family name -> no Readium code changes
+- Candidates, all OFL-1.1 (via @fontsource woff2 files, copied in; no runtime dependency): Atkinson Hyperlegible Next, Lexend, Literata, OpenDyslexic
+
+## Plan
+- [x] Copy woff2 files (regular, italic, bold, bold-italic; Latin + Latin-extended only, ~1-2 MB total) + licence files into ReadiumCSS/fonts
+- [x] `@font-face` rules in ReadiumCSS-before.css; same fonts declared in the reader window so the font dropdown previews them
+- [x] Add entries to `fontList.ts` (they appear in the existing Typeface dropdown)
+- [x] Verify: each font actually renders in the book (computed font + document.fonts.check), bold/italic present, works with Bold word starts; build + Windows launch test
+
+# Feature: proper full screen (APPROVED 2026-12-02)
+
+## Findings
+- Header top-right button = Zen mode (`setZenModeAndFXLZoom`): hides toolbars only, window stays windowed
+- Real OS full screen already exists (`readerActions.fullScreenRequest` -> main `readerWin.setFullScreen`) but only via Ctrl+F11
+- Zen mode already has a floating "exit" button
+
+## Plan
+- [x] Zen button = full screen: entering Zen also requests OS full screen; leaving Zen (floating exit button, shortcut, Escape) also leaves full screen
+- [x] Keep state in sync if Windows leaves full screen by itself (e.g. Esc / F11): main reports leave-full-screen to the reader so the toolbars come back
+- [x] Verify in real Thorium: window becomes full screen (BrowserWindow.isFullScreen), toolbars hidden; exit paths restore both; reading position kept
+
+## Review (dictionary + fonts + full screen, 2026-12-02)
+- Dictionary: WordNet 3.1 -> 26 gzip shards + irregular forms (82,810 words, 4,736 forms, 3.6 MB) via scripts/build-dictionary.mjs; exception lists from wink-lexicon (MIT), parsed as text
+- Lookup uses Node fs/zlib in the reader window (fetch() rejects the filex: scheme); results ranked by number of meanings (clock before the rare "clocks")
+- Card position from the webview selection rect (webview.executeJavaScript, no Readium change); refreshed per selection (not per text)
+- Escape: one listener in Reader.tsx (keyboard registry runs the first match only): closes the card, else leaves Zen + full screen
+- Full screen: Zen <-> BrowserWindow full screen; main sends "window-leave-full-screen" (display-mode media query does not fire in Electron)
+- Fonts: 4 OFL families, 746 KB, fonts/extra-fonts.css imported by ReadiumCSS-before.css + linked in index_reader.html
+- Verified in real Thorium: fonts regular+bold in book + dropdown preview, dropdown pick changes book font; card meaning, no-cover placement top/bottom, Escape, multi-word none, setting off none;
+  Zen = full screen, OS exit restores toolbars, Escape exits; Bold word starts regression green (live weight/amount, DOM/layout unchanged, persists)
+- [ ] Windows build + launch test

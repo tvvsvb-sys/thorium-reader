@@ -892,6 +892,15 @@
         "bookmarks": {
             "index": ""
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "ztlumit zvuk",
             "unmute": ""
@@ -1034,6 +1043,7 @@
             },
             "customFontSelected": "Zvolili jste osobní písmo",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "Zobrazení",
             "disposition": {
                 "title": "Rozložení"

@@ -880,6 +880,15 @@
         "bookmarks": {
             "index": "Bókamerki {{- index}}"
         },
+        "dictionary": {
+            "adjective": "",
+            "adverb": "",
+            "close": "",
+            "notFound": "",
+            "noun": "",
+            "title": "",
+            "verb": ""
+        },
         "divina": {
             "mute": "slökkva á hljóði",
             "unmute": "kveikja á hljóði"
@@ -1020,6 +1029,7 @@
             },
             "customFontSelected": "Þú hefur valið eigin leturgerð",
             "deactivateTextFormatting": "",
+            "dictionaryPopup": "",
             "display": "Birting",
             "disposition": {
                 "title": "Uppsetning"

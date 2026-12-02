@@ -874,6 +874,15 @@ declare const data = {
     "bookmarks": {
       "index": "{{index}}"
     },
+    "dictionary": {
+      "adjective": "",
+      "adverb": "",
+      "close": "",
+      "notFound": "",
+      "noun": "",
+      "title": "",
+      "verb": ""
+    },
     "divina": {
       "mute": "",
       "unmute": ""
@@ -1013,6 +1022,7 @@ declare const data = {
       },
       "customFontSelected": "",
       "deactivateTextFormatting": "",
+      "dictionaryPopup": "",
       "display": "",
       "disposition": {
         "title": ""
