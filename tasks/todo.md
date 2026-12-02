@@ -96,3 +96,28 @@ Use the CSS Custom Highlight API (already used by Readium for annotations) inste
 - Verified in real Thorium: fonts regular+bold in book + dropdown preview, dropdown pick changes book font; card meaning, no-cover placement top/bottom, Escape, multi-word none, setting off none;
   Zen = full screen, OS exit restores toolbars, Escape exits; Bold word starts regression green (live weight/amount, DOM/layout unchanged, persists)
 - [x] Windows build + launch test (run 46783304111: data check + launch test green)
+
+# Feature: Bold word starts for PDFs (APPROVED "work on it", 2026-12-02; no UI redesign)
+
+## Findings
+- PDFs use EDRLab's pdf.js 6.3 viewer in a separate webview; reader <-> PDF via createOrGetPdfEventBus (driver.ts / webview/index_pdf.ts)
+- pdf.js events: `pagerendered` {source, pageNumber, isDetailView} (every render, incl. zoom + zoomed detail tiles), `textlayerrendered` {source, pageNumber}
+- Each render creates a NEW canvas -> "process each canvas once" is safe; text layer scales via CSS vars (not re-rendered on zoom); `pdfViewer.refresh()` redraws pages
+- PDF reader settings: Advanced tab is hidden for PDFs (Zoom + Display tabs only); PDFs are shown in original colours (no theme inversion)
+
+## Plan
+- [x] Reuse the existing Bold word starts settings (on/off, weight, amount) for PDFs: one shared `BoldFixationSettings` component, shown in EPUB Advanced (as now) and in the PDF Display tab
+- [x] driver.ts: send the 3 settings to the PDF webview at start and whenever they change (store.subscribe)
+- [x] webview `pdfBoldFixation.ts`: for each rendered canvas (main + zoom detail), take word-start boxes from the pdf.js text layer (Range rects), redraw each box onto the canvas shifted by `weight x font size` px with compositing `darken` (dark text on light) or `lighten` (light text on dark, decided per text span by sampling); never touches the text layer (search/copy/highlights unaffected); settings change -> pdfViewer.refresh()
+- [x] Verify: types, lint, builds; real Thorium with real PDFs: pixels thickened only in word-start boxes, text layer + search unchanged, off restores original pixels, zoom re-applies, light-on-dark page OK, EPUB bold still OK; Windows build + launch test
+- Limits (documented): scanned PDFs (no text layer) get nothing; words split across text items may be bolded per piece
+
+## Review (PDF bold word starts, 2026-12-02)
+- Settings: existing checkbox list gained an `onlyOptionIds` filter; PDF Display tab shows only "Bold word starts" (+ weight/amount rows)
+- driver.ts sends {enabled, weight, amount} at start + on change (store.subscribe); webview applies on pdf.js pagerendered/textlayerrendered
+- Bugs found in E2E and fixed: pagerendered fires before the new canvas is placed AND while the text layer is hidden -> retry per frame until
+  the canvas is connected and the text layer has measurable boxes (otherwise all lines were skipped)
+- Verified in real Thorium (study PDF): 7,845 changed pixels, 100% inside text lines; dark text 184->227 dark px; white-on-dark 719->780 bright px
+  (only word starts in a full-line box); text layer identical; off -> original pixels exactly (0 bytes differ); 200% zoom re-applies;
+  EPUB regressions green (bold, fonts, dictionary, full screen)
+- [ ] Windows build + launch test

@@ -22,10 +22,12 @@ import { RadioGroup } from "readium-desktop/renderer/common/components/RadioGrou
 export const ReadingDisplayCheckboxSettings = ({
     disableRTLFlip,
     setDisableRTLFlip,
+    onlyOptionIds,
 }:
     {
         disableRTLFlip: IReaderSettingsProps["disableRTLFlip"],
         setDisableRTLFlip: IReaderSettingsProps["setDisableRTLFlip"],
+        onlyOptionIds?: string[], // e.g. PDF Display tab: ["boldFixationCheckBox"]
     },
 ) => {
     const [__] = useTranslator();
@@ -121,7 +123,7 @@ export const ReadingDisplayCheckboxSettings = ({
                 setDisableRTLFlip(!disableRTLFlip);
             },
         },
-    ];
+    ].filter((option) => !onlyOptionIds || onlyOptionIds.includes(option.id));
 
     return (
         <div>

@@ -33,6 +33,7 @@ import { createPdfAnnotationController } from "./annotations";
 
 // import { pdfReaderInit } from "./init";
 import { getToc } from "./toc";
+import { createPdfBoldFixation } from "./pdfBoldFixation";
 
 export interface IPdfState {
     view: IPdfPlayerView;
@@ -190,6 +191,12 @@ function main() {
     (window as any).thoriumPdfAnnotationController = thoriumPdfAnnotationController;
     thoriumPdfAnnotationController.init();
     window.addEventListener("beforeunload", () => thoriumPdfAnnotationController.destroy(), { once: true });
+
+    // "Bold word starts" (settings from the reader, see driver.ts)
+    const boldFixation = createPdfBoldFixation(() => (window as any).PDFViewerApplication);
+    pdfjsEventBus.on("pagerendered", boldFixation.onRendered);
+    pdfjsEventBus.on("textlayerrendered", boldFixation.onRendered);
+    bus.subscribe("boldFixation", boldFixation.setSettings);
 
     // const defaultView: IPdfPlayerView = "scrolled";
     // const defaultScale: IPdfPlayerScale = "page-fit";

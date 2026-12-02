@@ -383,6 +383,12 @@ export const ReaderSettings: React.FC<IBaseProps> = (props) => {
                             }
                             <h3>{__("reader.settings.column.title")}</h3>
                             <ReadingDisplayCol isPdf={props.isPdf} pdfCol={props.pdfPlayerSpreadMode === 0 ? "1" : props.pdfPlayerSpreadMode > 0 ? "2" : "1" /* OR "auto" */} spreadModeEven={props.pdfPlayerSpreadMode === 2} dockedMode={dockedMode} />
+                            {isPdf && (
+                                <>
+                                    <h3>{__("reader.settings.boldFixation")}</h3>
+                                    <ReadingDisplayCheckboxSettings disableRTLFlip={props.disableRTLFlip} setDisableRTLFlip={props.setDisableRTLFlip} onlyOptionIds={["boldFixationCheckBox"]} />
+                                </>
+                            )}
                         </TabPanelOrRegion>
                         {!isPdf && (
                             <TabPanelOrRegion id="tab-advanced" focusId="readerSettings_tabs-tab-advanced" selectedKey={section} dockedMode={dockedMode} label={getOptionLabel("tab-advanced")} className={classNames("R2_CSS_CLASS__FORCE_NO_FOCUS_OUTLINE", stylesSettings.settings_tab)}>

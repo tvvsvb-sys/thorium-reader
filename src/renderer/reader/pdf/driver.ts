@@ -18,7 +18,7 @@ import {
 import { encodeURIComponent_RFC3986 } from "@r2-utils-js/_utils/http/UrlUtils";
 
 import { eventBus } from "./common/eventBus";
-import { IEventBusPdfPlayer } from "./common/pdfReader.type";
+import { IEventBusPdfPlayer, IPdfBoldFixationSettings } from "./common/pdfReader.type";
 import { URL_PROTOCOL_THORIUMHTTPS, URL_HOST_COMMON, URL_PATH_PREFIX_PDFJS } from "readium-desktop/common/streamerProtocol";
 import { SESSION_PARTITION_PDFJS } from "readium-desktop/common/sessions";
 import { URL_PROTOCOL_FILEX } from "readium-desktop/common/streamerProtocol";
@@ -128,6 +128,22 @@ export function pdfMount(
         const store = getStore();
         const pdfConfig = store.getState().reader.pdfConfig;
         createOrGetPdfEventBus().dispatch("start", pdfPath, pdfConfig?.scale || "page-fit", pdfConfig.spreadmode || 0);
+
+        // "Bold word starts": send the reader settings now and whenever they change
+        const boldFixationSettings = (): IPdfBoldFixationSettings => {
+            const config = store.getState().reader.config;
+            return { enabled: !!config.boldFixation, weight: config.boldFixationWeight, amount: config.boldFixationAmount };
+        };
+        let lastBoldFixation = JSON.stringify(boldFixationSettings());
+        createOrGetPdfEventBus().dispatch("boldFixation", boldFixationSettings());
+        unsubscribeBoldFixation?.();
+        unsubscribeBoldFixation = store.subscribe(() => {
+            const current = JSON.stringify(boldFixationSettings());
+            if (current !== lastBoldFixation) {
+                lastBoldFixation = current;
+                createOrGetPdfEventBus().dispatch("boldFixation", boldFixationSettings());
+            }
+        });
     });
 
     // (global as any).__dirname
@@ -171,6 +187,8 @@ export function pdfMount(
 
     publicationViewport.append(webview);
 }
+
+let unsubscribeBoldFixation: (() => void) | undefined;
 
 const webviewDomReadyDebugger = (ev: DOMEvent) => {
     // https://github.com/electron/electron/blob/v3.0.0/docs/api/breaking-changes.md#webcontents

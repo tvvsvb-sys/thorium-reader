@@ -22,3 +22,8 @@
 - Thorium's keyboard registry runs only the first matching listener: share one listener per key and route inside it.
 - In Electron, the (display-mode: fullscreen) media query does not follow BrowserWindow.setFullScreen: use the window's leave-full-screen event.
 - Cache keys for UI derived from a selection must identify the selection, not just its text (same word selected elsewhere).
+
+## 2026-12-02 PDF bold word starts
+- pdf.js "pagerendered" is not "ready to measure": the canvas may not be in the page yet and the text layer may be hidden. Wait for real geometry (non-zero boxes), never mark work done on zero-size measurements.
+- When a pixel check reads 0 everywhere, check what is being measured first (pdf.js wraps text in display:contents "markedContent" spans with no box).
+- Add temporary trace logs to find where a pipeline stops instead of guessing; remove them before committing.

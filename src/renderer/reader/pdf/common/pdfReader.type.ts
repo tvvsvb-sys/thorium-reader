@@ -52,6 +52,7 @@ export interface IPdfPlayerEvent {
     "page-previous": () => any;
     "ready": () => any;
     "start": (pdfPath: string, scale: IPdfPlayerScale, spreadMode: 0 | 1 | 2) => any;
+    "boldFixation": (settings: IPdfBoldFixationSettings) => any;
     "copy": (text: string) => any;
     "keydown": (event: IEventPayload_R2_EVENT_WEBVIEW_KEYDOWN) => any;
     "keyup": (event: IEventPayload_R2_EVENT_WEBVIEW_KEYUP) => any;
@@ -108,3 +109,10 @@ export interface ILink {
 }
 
 export type TToc = ILink[];
+
+// "Bold word starts" for PDFs: same reader settings as EPUBs (see pdf/webview/pdfBoldFixation.ts)
+export interface IPdfBoldFixationSettings {
+    enabled: boolean;
+    weight: string | undefined; // share of the font size, e.g. "0.045"
+    amount: string | undefined; // share of each word, e.g. "0.45"
+}
