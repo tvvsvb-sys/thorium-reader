@@ -120,4 +120,4 @@ Use the CSS Custom Highlight API (already used by Readium for annotations) inste
 - Verified in real Thorium (study PDF): 7,845 changed pixels, 100% inside text lines; dark text 184->227 dark px; white-on-dark 719->780 bright px
   (only word starts in a full-line box); text layer identical; off -> original pixels exactly (0 bytes differ); 200% zoom re-applies;
   EPUB regressions green (bold, fonts, dictionary, full screen)
-- [ ] Windows build + launch test
+- [x] Windows build + launch test (run 46906228306, green)
