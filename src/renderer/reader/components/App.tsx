@@ -34,6 +34,8 @@ import { getStore } from "../createStore";
 import { TranslatorContext } from "readium-desktop/renderer/common/translator.context";
 import { ImageClickManagerImgViewerOnly } from "./ImageClickManagerViewerOnly";
 import { URL_PROTOCOL_FILEX, URL_HOST_COMMON } from "readium-desktop/common/streamerProtocol";
+// fork: modern visual layer, loaded last so it applies over the component styles
+import "readium-desktop/renderer/assets/styles/modern.scss";
 
 export default class App extends React.Component<{}, undefined> {
 

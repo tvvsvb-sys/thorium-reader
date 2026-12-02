@@ -46,20 +46,22 @@
     width: 12px;
     transition: 200ms;
 
+    // fork: thin rounded thumb inside the same 12px gutter (so content never shifts), no grey track
     &-thumb {
-        background-color: var(--color-scrollbar-thumb);
-        border-radius: 6px;
-        border-left: 2px solid transparent;
+        background-color: color-mix(in srgb, var(--color-scrollbar-thumb) 55%, transparent);
+        border-radius: 999px;
+        border: 3px solid transparent;
         background-clip: padding-box;
         cursor: pointer;
 
         &:hover {
-          border: 0;
+          border-width: 2px;
+          background-color: color-mix(in srgb, var(--color-scrollbar-thumb) 90%, transparent);
         }
     }
 
     &-track {
-        background-color: var(--color-neutral-base);
+        background-color: transparent;
       }
   }
 }

@@ -910,4 +910,9 @@ body {
   color: black !important;
   background-color: yellow !important;
 }
+/* fork (thorium-reader UI refresh): slim, theme-coloured scroll bar in scroll mode; native width kept so text never reflows */
+:root {
+  scrollbar-color: color-mix(in srgb, currentcolor 32%, transparent) transparent;
+}
+
 /*# sourceMappingURL=ReadiumCSS-after.css.map */

@@ -1,0 +1,304 @@
+// Fork: modern visual layer for buttons, top bar, menus, popups and status bar.
+// Rules of this file:
+// - visual properties ONLY (colours, radius, shadows, transitions). Never size, margin, padding,
+//   border width or position, so no element moves (checked by an automated bounding-box diff).
+// - colours derive from the existing theme variables, so light / dark / system all follow.
+// - loaded last by the library and reader entry points; the `:root body` prefix gives these
+//   rules enough specificity to win over the component stylesheets without editing them.
+
+.CSS_START_modern {
+    display: none;
+}
+
+body {
+    --m-hover: color-mix(in srgb, var(--color-brand-primary) 9%, transparent);
+    --m-press: color-mix(in srgb, var(--color-brand-primary) 16%, transparent);
+    --m-active: color-mix(in srgb, var(--color-brand-primary) 15%, transparent);
+    --m-hairline: color-mix(in srgb, var(--color-text-primary) 14%, transparent);
+    --m-track: color-mix(in srgb, var(--color-text-primary) 13%, transparent);
+    --m-shadow-popover: 0 24px 56px -12px rgb(0 0 0 / 22%), 0 4px 14px rgb(0 0 0 / 7%);
+    --m-ease: cubic-bezier(.2, 0, 0, 1);
+}
+
+:root body {
+
+    // ---------- reader top bar ----------
+
+    .toolbar_navigation {
+        background-color: color-mix(in srgb, var(--color-gray-50) 35%, var(--color-neutral-base));
+        border-bottom-color: transparent; // keeps its 3px (so nothing shifts), the bar colour shows through
+        box-shadow: 0 1px 0 var(--m-hairline);
+
+        li {
+            border-radius: 10px;
+        }
+
+        .menu_button {
+            border-radius: 10px;
+            transition: background-color .15s var(--m-ease), border-color .15s var(--m-ease);
+
+            &:not(:has(.active_svg)):hover {
+                border-color: transparent;
+                background-color: var(--m-hover);
+            }
+
+            &:not(:has(.active_svg)):active {
+                background-color: var(--m-press);
+            }
+        }
+
+        // "open" state: Thorium paints the <li> solid blue inline -> soft blue tint with a blue icon
+        li[style*="--color-brand-primary"] {
+            background-color: var(--m-active) !important;
+
+            svg {
+                fill: var(--color-brand-primary) !important;
+                color: var(--color-brand-primary) !important;
+            }
+        }
+
+        .active_svg {
+            fill: var(--color-brand-primary) !important;
+            color: var(--color-brand-primary) !important;
+        }
+
+        #bookmarkLabel:has(.bookmarkIcon.active_svg_option) {
+            background-color: var(--m-active) !important;
+
+            .bookmarkIcon.active_svg_option,
+            .bookmarkRemove.active_svg_option {
+                color: var(--color-brand-primary) !important;
+            }
+
+            .bookmarkAdd.active_svg_option {
+                fill: var(--color-brand-primary) !important;
+            }
+        }
+
+        // the thin divider before the full screen button
+        li[role="presentation"][aria-hidden="true"] {
+            background-color: var(--m-hairline) !important;
+        }
+    }
+
+    // ---------- reader popups (settings, contents, ...) ----------
+
+    .modal_dialog_reader {
+        border-radius: 14px;
+        border-color: var(--m-hairline);
+        box-shadow: 0 0 0 1px var(--m-hairline), var(--m-shadow-popover);
+        overflow: clip;
+    }
+
+    .settings_tabslist {
+        border-right-color: var(--m-hairline);
+
+        .react-aria-Tab {
+            border-radius: 8px;
+
+            &:hover:not([data-disabled]) {
+                background-color: var(--m-hover);
+                border-color: transparent;
+            }
+
+            &[data-selected="true"] {
+                color: var(--color-brand-primary);
+                background-color: var(--m-active);
+                border-color: transparent;
+
+                svg {
+                    fill: var(--color-brand-primary);
+                    color: var(--color-brand-primary);
+                }
+            }
+        }
+    }
+
+    .settings_theme_container {
+        border-radius: 10px;
+        border-color: color-mix(in srgb, var(--color-text-primary) 22%, transparent);
+
+        &[data-selected] {
+            box-shadow: 0 0 0 2px var(--color-neutral-base), 0 0 0 4px var(--color-brand-primary);
+        }
+    }
+
+    .display_options_item {
+        border-radius: 10px;
+    }
+
+    .button_transparency_icon {
+        border-radius: 8px;
+        transition: background-color .15s var(--m-ease);
+
+        &:hover {
+            background: var(--m-hover);
+        }
+
+        &:active {
+            background: var(--m-press);
+        }
+
+        &:disabled {
+            background-color: transparent;
+            opacity: .4;
+        }
+    }
+
+    // in the popup's top-right corner, the disabled button is the CURRENT mode (docked / modal)
+    .close_button_div .button_transparency_icon:disabled {
+        background-color: var(--m-active);
+        opacity: 1;
+    }
+
+    // ---------- reader status bar ----------
+
+    .reader_footer .history button {
+        border-radius: 8px;
+        transition: background-color .15s var(--m-ease), opacity .15s var(--m-ease);
+
+        &:hover:not(.disabled) {
+            background-color: var(--m-hover);
+        }
+
+        &.disabled {
+            background-color: transparent;
+            opacity: .45;
+        }
+    }
+
+    // slim rounded track: the bar keeps its 12px box (chapters stay clickable),
+    // the visible track and fill are a centred 6px stripe
+    #track_reading {
+        isolation: isolate;
+        background-color: transparent;
+        border-color: transparent;
+        border-radius: 999px;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 2px 0;
+            z-index: -1;
+            border-radius: 999px;
+            background-color: var(--m-track);
+            pointer-events: none;
+        }
+
+        > span > span {
+            box-sizing: border-box;
+            padding-block: 3px;
+            background-clip: content-box;
+        }
+    }
+
+    // ---------- menus and dropdowns ----------
+
+    .dropdown_trigger {
+        border-radius: 8px;
+
+        &:hover {
+            border-color: transparent;
+            background-color: var(--m-hover);
+        }
+
+        &:focus {
+            border-color: transparent;
+            background-color: var(--m-active);
+        }
+    }
+
+    .popover_open {
+        border-color: transparent;
+        background-color: var(--m-active);
+
+        svg {
+            color: var(--color-brand-primary) !important;
+        }
+    }
+
+    .dropdown_menu {
+        background-color: var(--color-neutral-base);
+        border-color: var(--m-hairline);
+        border-radius: 12px;
+        box-shadow: var(--m-shadow-popover);
+
+        > * {
+            border-radius: 8px;
+        }
+
+        > div {
+            background-color: var(--m-hairline);
+        }
+
+        button {
+            color: var(--color-text-primary);
+            transition: background-color .12s var(--m-ease);
+
+            svg {
+                fill: currentcolor;
+            }
+
+            &:hover,
+            &:focus {
+                background-color: var(--m-active);
+                border-color: transparent;
+                color: var(--color-brand-primary);
+                border-radius: 8px;
+            }
+
+            &:focus-visible {
+                border-color: var(--color-brand-primary);
+            }
+        }
+    }
+
+    .PopoverArrow {
+        fill: var(--color-neutral-base);
+        filter: drop-shadow(0 1px 0 var(--m-hairline));
+    }
+
+    .react_aria_Popover[data-trigger="ComboBox"],
+    .react_aria_Popover[data-trigger="Select"] {
+        border-color: var(--m-hairline);
+        border-radius: 12px;
+        box-shadow: var(--m-shadow-popover);
+    }
+
+    .my_item.focused {
+        background: var(--m-active);
+    }
+
+    // ---------- library ----------
+
+    .button_nav_primary {
+        border-radius: 8px;
+
+        &:focus-within,
+        &:focus {
+            border-radius: 8px;
+        }
+    }
+
+    .main_navigation_library li.active .button_nav_primary {
+        border-color: transparent;
+        background-color: var(--m-active);
+    }
+
+    .button_primary_blue,
+    .button_secondary {
+        border-radius: 8px;
+    }
+
+    .button_secondary_blue {
+        border-radius: 6px;
+    }
+
+    .publication_main_container {
+        border-radius: 10px;
+    }
+}
+
+.CSS_END_modern {
+    display: none;
+}

@@ -46,6 +46,8 @@ import { getReduxHistory, getStore } from "../createStore";
 import { getTranslator } from "readium-desktop/common/services/translator";
 import { CustomizationProfileDialog } from "readium-desktop/renderer/common/components/customizationProfileDialog";
 import { DocumentLanguage } from "readium-desktop/renderer/common/components/DocumentLanguage";
+// fork: modern visual layer, loaded last so it applies over the component styles
+import "readium-desktop/renderer/assets/styles/modern.scss";
 // eslintxx-disable-next-line @typescript-eslint/no-unused-expressions
 // globalScssStyle.__LOAD_FILE_SELECTOR_NOT_USED_JUST_TO_TRIGGER_WEBPACK_SCSS_FILE__;
 

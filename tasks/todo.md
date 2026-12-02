@@ -121,3 +121,33 @@ Use the CSS Custom Highlight API (already used by Readium for annotations) inste
   (only word starts in a full-line box); text layer identical; off -> original pixels exactly (0 bytes differ); 200% zoom re-applies;
   EPUB regressions green (bold, fonts, dictionary, full screen)
 - [x] Windows build + launch test (run 46906228306, green)
+
+---
+
+# UI modernisation (no icons) — 2026-12-02
+
+Scope (user): buttons, top bar, scroll bars, menus/popups, status bar. NO icon changes. Keep Thorium blue (#1053C8 / dark #99A9E3).
+Hard rule: nothing moves or resizes — only colour, radius, shadow, border colour, transition, focus ring.
+
+## Plan
+- [x] Mockup (Design artifact): before/after of top bar, settings popup, scroll bar, status bar — light + dark — user approval — approved ("Do it as planned"): https://claude.ai/artifact/Fkg4j7ZDhY9CHDMRtSQeev
+- [x] Record baseline: bounding boxes of every button/panel (library, reader, settings, menus) + screenshots per theme
+- [x] Layer 1 — tokens: add radius/shadow/transition/focus variables in variables.scss (all themes)
+- [x] Layer 2 — buttons + top bar: hover/press/active/focus states via shared SCSS
+- [x] Layer 3 — scroll bars (app + reader scroll mode), menus/popups (radius, soft shadow, hairline border, hover rows)
+- [x] Layer 4 — status bar: slim rounded progress track, undo/redo matching top bar
+- [x] Verify: "nothing moved" bbox diff = 0 px, before/after screenshots all themes, lint/types/build, EPUB+PDF regressions
+- [ ] Push to develop, Windows installer CI green
+
+## Review (UI modernisation, 2026-12-02)
+- One override layer `src/renderer/assets/styles/modern.scss` (imported last by library + reader App.tsx; `:root body` prefix
+  for specificity) instead of edits across ~15 component files: small upstream diff, easy to revert. Colours derive from the
+  theme variables via color-mix(), so light/dark/system and user customisations follow.
+- Visual-only rule enforced: e.g. top bar keeps its 3px border (made transparent, hairline drawn as an outer box-shadow);
+  scroll bars keep the 12px gutter (thumb thinned with transparent borders); progress track keeps its 12px clickable box
+  (6px stripe via ::before + background-clip on the fill).
+- Shared scroll bar mixin updated (covers all 16 users); book scroll mode gets `scrollbar-color` (native width kept).
+- Verified: bounding boxes of all elements on 7 screens (reader, settings Text/Display/Advanced, contents, library,
+  book menu) identical before/after in light AND dark (0 differences; measurement itself proven deterministic);
+  before/after screenshots reviewed; stylelint/eslint/oxlint/node-prefix check green; library/reader/main builds green.
+- Icons untouched (user: "Don't do icons"). Open-panel state = soft tint (approved mockup).
