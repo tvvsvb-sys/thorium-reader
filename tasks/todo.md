@@ -95,4 +95,4 @@ Use the CSS Custom Highlight API (already used by Readium for annotations) inste
 - Fonts: 4 OFL families, 746 KB, fonts/extra-fonts.css imported by ReadiumCSS-before.css + linked in index_reader.html
 - Verified in real Thorium: fonts regular+bold in book + dropdown preview, dropdown pick changes book font; card meaning, no-cover placement top/bottom, Escape, multi-word none, setting off none;
   Zen = full screen, OS exit restores toolbars, Escape exits; Bold word starts regression green (live weight/amount, DOM/layout unchanged, persists)
-- [ ] Windows build + launch test
+- [x] Windows build + launch test (run 46783304111: data check + launch test green)
