@@ -137,7 +137,7 @@ Hard rule: nothing moves or resizes — only colour, radius, shadow, border colo
 - [x] Layer 3 — scroll bars (app + reader scroll mode), menus/popups (radius, soft shadow, hairline border, hover rows)
 - [x] Layer 4 — status bar: slim rounded progress track, undo/redo matching top bar
 - [x] Verify: "nothing moved" bbox diff = 0 px, before/after screenshots all themes, lint/types/build, EPUB+PDF regressions
-- [ ] Push to develop, Windows installer CI green
+- [x] Push to develop, Windows installer CI green (run 46960225713)
 
 ## Review (UI modernisation, 2026-12-02)
 - One override layer `src/renderer/assets/styles/modern.scss` (imported last by library + reader App.tsx; `:root body` prefix
