@@ -8,7 +8,7 @@
 
 ## Download (Windows)
 
-**[⬇ Download the latest Windows installer](https://github.com/tvvsvb-sys/thorium-reader/releases/latest)**: open the page and click the `.exe` file under **Assets**. Older versions stay available on the [Releases page](https://github.com/tvvsvb-sys/thorium-reader/releases).
+**[⬇ Download the latest Windows installer](https://github.com/tvvsvb-sys/thorium-reader/releases/latest)**: open the page and click the `.exe` file under **Assets**. Older versions stay available on the [Releases page].
 
 The installer is not signed with EDRLab's certificate, so Windows may warn you: click **More info → Run anyway**.
 
@@ -23,7 +23,7 @@ The installer is not signed with EDRLab's certificate, so Windows may warn you: 
 - **More reading fonts:** Atkinson Hyperlegible, Lexend, Literata and OpenDyslexic in the **Typeface** list, bundled with the app (OFL licence).
 - **Proper full screen:** the Zen mode button now also makes the window truly full screen. Leave with the exit button, the shortcut or **Escape**.
 - **Modern look:** softer top bar, rounded buttons with gentle hover states, rounded settings panels and menus with soft shadows, thin scroll bars and a slim progress bar. Nothing moved: every button is where it always was, and the icons and Thorium's blue are unchanged.
-- **Windows installer built automatically.** Every push to `develop` builds an unsigned Windows installer and checks that Thorium starts. Pushing a version tag (`v…`) also publishes it as a permanent [release](https://github.com/tvvsvb-sys/thorium-reader/releases).
+- **Windows installer built automatically.** Every push to `develop` builds an unsigned Windows installer and checks that Thorium starts. Publishing a [release](https://github.com/tvvsvb-sys/thorium-reader/releases) on GitHub builds the installer and attaches it to the release, where it stays permanently.
 
 Code changes: [`bold-fixation.ts`](https://github.com/tvvsvb-sys/thorium-reader/blob/develop/src/r2-xxx-js/r2-navigator-js/electron/renderer/webview/bold-fixation.ts) (the feature itself), plus the setting and checkbox wired through Thorium's normal reader-settings code. See the [commit history](https://github.com/tvvsvb-sys/thorium-reader/commits/develop) for the full diff.
 

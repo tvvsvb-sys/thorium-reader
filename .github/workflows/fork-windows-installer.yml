@@ -3,13 +3,16 @@
 # Steps mirror develop-branch.yml (same pinned actions, same install/package commands), without
 # RELEASE_TAG_CI_NON_PROD_BUILDS so the production Electron fuses are kept.
 name: Fork - Windows installer (unsigned)
-# Pushing a tag like v3.6.0-fork.1 also publishes a permanent GitHub Release with the installer
-# (build artifacts expire, release files do not).
+# Publishing a GitHub Release (Releases -> Draft a new release -> tag v... -> Publish) builds the
+# installer from that tag and attaches it to the release (build artifacts expire, release files do not).
 on:
   workflow_dispatch:
+  release:
+    types: [ published ]
   push:
     branches: [ develop ]
-    tags: [ 'v*' ]
+    tags-ignore:
+      - '*'
     paths-ignore:
       - 'README.md'
       - 'tasks/**'
@@ -89,7 +92,7 @@ jobs:
 
   release:
     needs: windows_installer
-    if: github.repository != 'edrlab/thorium-reader' && startsWith(github.ref, 'refs/tags/v')
+    if: github.repository != 'edrlab/thorium-reader' && github.event_name == 'release'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -101,13 +104,11 @@ jobs:
         name: thorium-windows-x64-installer-${{ github.run_id }}
         path: installer
 
-    - name: Publish GitHub Release
+    - name: Attach installer to the release
       env:
         GH_TOKEN: ${{ github.token }}
-        TAG: ${{ github.ref_name }}
+        TAG: ${{ github.event.release.tag_name }}
         REPO: ${{ github.repository }}
       run: |
         ls -la installer
-        NOTES_FILE=".github/release-notes.md"
-        gh api "repos/$REPO/contents/$NOTES_FILE?ref=$TAG" --jq .content | base64 -d > notes.md
-        gh release create "$TAG" installer/*.exe --repo "$REPO" --title "Thorium Reader (ADHD-friendly fork) $TAG" --notes-file notes.md --latest
+        gh release upload "$TAG" installer/*.exe --repo "$REPO" --clobber
