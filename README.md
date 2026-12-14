@@ -6,6 +6,12 @@
 >
 > **Exa**mple: **Rea**ding **th**is **sent**ence **wi**th **bo**ld **wo**rd **sta**rts.
 
+## Download (Windows)
+
+**[⬇ Download the latest Windows installer](https://github.com/tvvsvb-sys/thorium-reader/releases/latest)**: open the page and click the `.exe` file under **Assets**. Older versions stay available on the [Releases page](https://github.com/tvvsvb-sys/thorium-reader/releases).
+
+The installer is not signed with EDRLab's certificate, so Windows may warn you: click **More info → Run anyway**.
+
 ## What this fork adds
 
 - **New reader setting:** Reader settings (**Aa**) → **Advanced** → **Bold word starts**. It is off by default, and it is remembered between sessions.
@@ -16,7 +22,8 @@
 - **Offline dictionary popup:** select a single word and a small card shows its meanings (English, WordNet 3.1, ~83,000 words, works offline). It understands word forms (studies → study, ran → run, mice → mouse), never covers the selected word (it moves to the top when the word is near the bottom), and closes with Escape. Settings (**Aa**) → **Advanced** → **Dictionary popup** (on by default).
 - **More reading fonts:** Atkinson Hyperlegible, Lexend, Literata and OpenDyslexic in the **Typeface** list, bundled with the app (OFL licence).
 - **Proper full screen:** the Zen mode button now also makes the window truly full screen. Leave with the exit button, the shortcut or **Escape**.
-- **Windows installer built automatically.** Every push to `develop` builds an unsigned Windows installer, checks that Thorium starts, and uploads the installer under [Actions](https://github.com/tvvsvb-sys/thorium-reader/actions/workflows/fork-windows-installer.yml) → latest run → **Artifacts**. Because it is not signed with EDRLab's certificate, Windows may warn you: click **More info → Run anyway**.
+- **Modern look:** softer top bar, rounded buttons with gentle hover states, rounded settings panels and menus with soft shadows, thin scroll bars and a slim progress bar. Nothing moved: every button is where it always was, and the icons and Thorium's blue are unchanged.
+- **Windows installer built automatically.** Every push to `develop` builds an unsigned Windows installer and checks that Thorium starts. Pushing a version tag (`v…`) also publishes it as a permanent [release](https://github.com/tvvsvb-sys/thorium-reader/releases).
 
 Code changes: [`bold-fixation.ts`](https://github.com/tvvsvb-sys/thorium-reader/blob/develop/src/r2-xxx-js/r2-navigator-js/electron/renderer/webview/bold-fixation.ts) (the feature itself), plus the setting and checkbox wired through Thorium's normal reader-settings code. See the [commit history](https://github.com/tvvsvb-sys/thorium-reader/commits/develop) for the full diff.
 
